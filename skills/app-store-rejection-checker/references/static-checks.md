@@ -253,8 +253,12 @@ period."
 - **Billed amount most prominent** (review-risk): a per-month or per-day breakdown of
   an annual price rendered larger than the annual amount, a price with no period
   attached, or a primary button that sells the trial ("Try for free", "Continue with
-  free trial") while the billed amount sits small or elsewhere. The amount Apple will
-  charge, with its period, is the largest price on the screen.
+  free trial") while the billed amount sits small or elsewhere. The comparison is
+  within each plan: the amount Apple will charge for that plan, with its period,
+  outranks that plan's breakdown, savings, and trial elements. A screen offering
+  several plans can show each plan's billed total prominently; a monthly plan's
+  price set larger than the annual plan's total is not by itself the finding, while
+  the annual plan's "per month" figure set larger than its own total is.
 - **Trial copy that depends on an eligibility check** (judgment-call; an inference,
   so give the test): showing trial copy only to customers who are eligible is
   correct, and StoreKit's `isEligibleForIntroOffer` returns a plain Bool, so the
@@ -271,7 +275,11 @@ period."
   what the screen says with what the purchase sheet shows. Fix: keep the
   eligibility-based presentation and give the unknown and error paths an honest
   fallback that still carries the disclosure ("29.99 a year, renews automatically;
-  includes a 7-day free trial if you have not had one").
+  new subscribers get a 7-day free trial if eligible"). Avoid fallback copy that
+  promises the trial to anyone who "has not had one": the subscriptions page says
+  "Customers can redeem one introductory offer per subscription group", so a
+  customer who redeemed a paid introductory offer in the group is not eligible for
+  the trial either.
 - **Trial toggle** (review-risk, reported developer experience): a switch on the
   purchase screen that adds or removes a free trial. Apple published no rule, but
   subscription vendors report 3.1.2 rejections since mid-January 2026 quoting "The
@@ -285,7 +293,12 @@ period."
   "accessible within Your Licensed Application"; links only on the website or in the
   store listing do not satisfy it. The agreement does not say where in the app. A
   link from the paywall itself is the recommended placement, since that is the
-  screen the reviewer judges, not a requirement.
+  screen the reviewer judges, not a requirement. The listing needs them too: the
+  subscriptions page says "your app and App Store metadata must include links to
+  your Terms of Use and Privacy Policy." The privacy policy has its own App Store
+  Connect field; for the Terms of Use, check the description for a link or ask
+  whether a custom license agreement is set in App Store Connect. Links present in
+  the app but absent from the metadata are a finding of their own (Step 5).
 - **False or tricky prices** (cite 2.3.1(a) and 5.6): 2.3.1(a) makes "promoting a
   false price, whether within or outside of the App Store" grounds for removal "and
   termination of your developer account"; 5.6 says apps should never "trick them
@@ -448,8 +461,12 @@ audio, or text the app sends "collected" data. So a "Data Not Collected" label, 
 label missing the sent data type, next to a third-party AI call is a 2.3 accuracy
 finding at **judgment-call**: the audit cannot see which retention terms the developer
 has with the provider. Ask, and point at the provider's retention page and any
-zero-retention option; if zero retention is confirmed in writing, the label can stay
-narrow.
+zero-retention option. The definition covers "you and/or your third-party
+partners", so the provider's terms settle only half of it: a proxy or backend of the
+developer's own that logs or stores the prompts or files collects them too. The label
+can stay narrow only when the developer confirms that neither their own servers nor
+the provider keep the data beyond servicing the request; the page's separate
+optional-disclosure criteria (all of which must be met) are the only other way out.
 
 ## 11. Web-wrapper fingerprints (4.2)
 
@@ -515,17 +532,22 @@ when a finding depends on it.
 
 Static signals, each from source, lockfiles, or build settings:
 
-- **Reviewer detection** (review-risk): code that changes behavior when it believes
-  App Review is looking. Account-level exposure: it reads as one of 2.5.19's "other
-  methods", and the Introduction names trying "to trick the review process" as
-  grounds for expulsion. Grep for identifiers like
+- **Reviewer detection** (review-risk): code that changes what the app offers when it
+  believes App Review is looking. Account-level exposure when the detected state
+  changes what the reviewer sees compared with users (a plan, price, purchase option,
+  feature, or content shown to one and not the other): that reads as one of 2.5.19's
+  "other methods", and the Introduction names trying "to trick the review process" as
+  grounds for expulsion. Detection whose UI effect leaves plans, prices, and
+  functionality identical (a "Sandbox" badge, a test-environment banner, extra
+  logging) conceals nothing and is not this finding. Grep for identifiers like
   `isReview`, `reviewMode`, `appReview`, `isAppleReviewer`, `underReview`; Apple IP
   ranges or ASN strings (`17.0.0.0/8`); geo checks against Cupertino; date gates that
   unlock a feature after a planned review window; and StoreKit environment checks
   (`appStoreReceiptURL` ending in `sandboxReceipt`, `AppTransaction.environment`)
   whose result reaches view or feature branches rather than receipt validation or
   server selection. Sandbox detection for purchase validation is legitimate; the
-  finding is the data flow into UI. The most common real shape is a paywall that
+  finding is a data flow into UI that changes what is offered. The most common real
+  shape is a paywall that
   hides a plan, price, or purchase option when the receipt is a sandbox receipt, so
   the reviewer sees a different paywall from users; 2.1(b) separately requires IAPs
   to be "visible to the reviewer". Beyond the guidelines, the Developer Program
@@ -630,8 +652,9 @@ Static signals, each from source, lockfiles, or build settings:
 
 Calibration: remote-config SDK presence alone is not a finding; list it in the
 report's "Not checked" section (anything driven by remote configuration is outside
-what a repository audit can see). Reviewer detection and obfuscated feature code are
-the two patterns to report at the top of the findings regardless of frequency: the
+what a repository audit can see). Reviewer detection that changes what is offered
+and obfuscated feature code are the two patterns to report at the top of the
+findings regardless of frequency: the
 live text names obfuscation as grounds for termination, reviewer detection falls
 under its "or other methods", and the license agreement names hiding functionality
 from review outright. Dormant code with no concealment signal is an ordinary 2.5.19
@@ -651,22 +674,32 @@ customer experience such as charts, search, reviews, or referrals".
 
 Static signals, each from source:
 
-- **Custom prompt UI** (review-risk): a hand-built "rate us" alert, sheet, or star
-  control shown proactively, or a prompt that opens the store's write-review URL
-  (`itms-apps://` with `action=write-review`), with no system request
-  (`SKStoreReviewController.requestReview`, `AppStore.requestReview`, SwiftUI's
-  `requestReview` environment action). A Settings row that opens the store's review
-  page on the user's own tap is not a prompt and not this finding. Note for the fix:
-  the system prompt may show nothing and is rate-limited by the OS, so no flow may
-  depend on it appearing.
-- **Review gating** (review-risk): a satisfaction question ("Enjoying the app?") whose
-  positive branch calls the system prompt and whose negative branch opens a feedback
-  form or does nothing. That is the "filtered" feedback the Section 3 introduction
-  names. The pattern that stays inside the rule is triggering the system prompt on an
+- **Custom prompt UI** (review-risk; not account-level, since 5.6.1 names no
+  Program consequence): a hand-built "rate us" alert, sheet, or star control shown
+  proactively, or a prompt that opens the store's write-review URL (`itms-apps://`
+  with `action=write-review`). A custom pre-prompt whose "Rate" button then calls
+  the system request (`SKStoreReviewController.requestReview`,
+  `AppStore.requestReview`, SwiftUI's `requestReview` environment action) is still
+  a custom review prompt; the system call behind it does not cure it. A Settings
+  row that opens the store's review page on the user's own tap is not a prompt and
+  not this finding. Note for the fix: the system prompt may show nothing and is
+  rate-limited by the OS, so no flow may depend on it appearing.
+- **Review gating** (review-risk; can reach account-level): a satisfaction question
+  ("Enjoying the app?") whose positive branch calls the system prompt and whose
+  negative branch opens a feedback form or does nothing. That is the "filtered"
+  feedback the Section 3 introduction names, with expulsion as the stated outcome,
+  so code that shows the filter is the clause's condition, not only its subject.
+  The pattern that stays inside the rule is triggering the system prompt on an
   in-app signal (a completed task, a streak) with no question deciding who sees it.
 - **Access or rewards gated on rating** (review-risk; 3.2.2(x)): an unlock, currency,
   or feature conditioned on tapping a rate action, or a flow that cannot be dismissed
-  without one.
+  without one. A reward for rating is the "incentivized" feedback of the Section 3
+  introduction and can reach account-level; a forced rate action with no reward is
+  a 3.2.2(x) finding, which names no Program consequence.
+- **Prompt timing** (advice, not a guideline finding): a system request on first
+  launch or during onboarding passes every check above, but Apple's Human Interface
+  Guidelines (Ratings and reviews) say to "Avoid asking for a rating on first launch
+  or during onboarding". Mention it as a recommendation, never as a rejection risk.
 
 The circulating citation "5.6.3" for the prompt rule is wrong; the prompt sentence is
 in 5.6.1, and 5.6.3 is Discovery Fraud. Cite 5.6.1 for custom prompts, the Section 3
