@@ -275,11 +275,12 @@ period."
   what the screen says with what the purchase sheet shows. Fix: keep the
   eligibility-based presentation and give the unknown and error paths an honest
   fallback that still carries the disclosure ("29.99 a year, renews automatically;
-  new subscribers get a 7-day free trial if eligible"). Avoid fallback copy that
-  promises the trial to anyone who "has not had one": the subscriptions page says
-  "Customers can redeem one introductory offer per subscription group", so a
-  customer who redeemed a paid introductory offer in the group is not eligible for
-  the trial either.
+  eligible subscribers get a 7-day free trial"). Avoid fallback copy that limits
+  the trial to new subscribers, since a lapsed subscriber who never redeemed an
+  introductory offer in the group is eligible too, or that promises it to anyone
+  who "has not had one": the subscriptions page says "Customers can redeem one
+  introductory offer per subscription group", so a customer who redeemed a paid
+  introductory offer in the group is not eligible for the trial either.
 - **Trial toggle** (review-risk, reported developer experience): a switch on the
   purchase screen that adds or removes a free trial. Apple published no rule, but
   subscription vendors report 3.1.2 rejections since mid-January 2026 quoting "The
@@ -297,8 +298,12 @@ period."
   subscriptions page says "your app and App Store metadata must include links to
   your Terms of Use and Privacy Policy." The privacy policy has its own App Store
   Connect field; for the Terms of Use, check the description for a link or ask
-  whether a custom license agreement is set in App Store Connect. Links present in
-  the app but absent from the metadata are a finding of their own (Step 5).
+  whether a custom license agreement is set in App Store Connect. A custom license
+  agreement applies only in the countries or regions selected for it (Apple's
+  custom license agreement instructions, step 6), so ask which ones are selected:
+  every storefront that sells the subscription and falls outside that selection
+  still needs the Terms of Use link in the description. Links present in the app
+  but absent from the metadata are a finding of their own (Step 5).
 - **False or tricky prices** (cite 2.3.1(a) and 5.6): 2.3.1(a) makes "promoting a
   false price, whether within or outside of the App Store" grounds for removal "and
   termination of your developer account"; 5.6 says apps should never "trick them
@@ -463,9 +468,13 @@ finding at **judgment-call**: the audit cannot see which retention terms the dev
 has with the provider. Ask, and point at the provider's retention page and any
 zero-retention option. The definition covers "you and/or your third-party
 partners", so the provider's terms settle only half of it: a proxy or backend of the
-developer's own that logs or stores the prompts or files collects them too. The label
-can stay narrow only when the developer confirms that neither their own servers nor
-the provider keep the data beyond servicing the request; the page's separate
+developer's own that logs or stores the prompts or files collects them too. The
+page's additional guidance narrows "collect" to storing the data "in a readable
+form" beyond the time needed to service the request, so data kept only in a form
+neither the developer nor the provider can read (an encrypted backup whose keys
+never leave the device, for example) does not count. The label can stay narrow
+only when the developer confirms that neither their own servers nor the provider
+keep the data in readable form beyond servicing the request; the page's separate
 optional-disclosure criteria (all of which must be met) are the only other way out.
 
 ## 11. Web-wrapper fingerprints (4.2)
@@ -674,8 +683,12 @@ customer experience such as charts, search, reviews, or referrals".
 
 Static signals, each from source:
 
-- **Custom prompt UI** (review-risk; not account-level, since 5.6.1 names no
-  Program consequence): a hand-built "rate us" alert, sheet, or star control shown
+- **Custom prompt UI** (review-risk, ranked below the account-level findings):
+  5.6.1 itself names no Program consequence, but 5.6's lead says the account "will
+  be terminated" for conduct "not in accordance with the Developer Code of
+  Conduct", and Apple publishes no exemption for a plain custom prompt. Placing it
+  below the filtered and incentivized cases is this skill's judgment, not Apple's
+  rule. The signal: a hand-built "rate us" alert, sheet, or star control shown
   proactively, or a prompt that opens the store's write-review URL (`itms-apps://`
   with `action=write-review`). A custom pre-prompt whose "Rate" button then calls
   the system request (`SKStoreReviewController.requestReview`,

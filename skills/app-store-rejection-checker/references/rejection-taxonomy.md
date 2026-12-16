@@ -138,7 +138,7 @@ account termination, and Apple's companion announcement ties the rule to
 abuse in the previous year. Treat a 2.5.19 finding that carries a concealment signal
 (reviewer detection, obfuscation, a switch that unhides a feature after approval) as
 account-level exposure, not a metadata nit: rank it by severity in the report. Its
-frequency under 2.5.19 is unknown; Apple's one figure, over 22,000 submissions
+frequency under 2.5.19 is unknown; Apple's 2025 figure, over 22,000 submissions
 rejected for hidden or undocumented features in 2025 (primary-source numbers above),
 is a historical category count, not a rate. Dormant code with no such signal is an ordinary
 finding. Static signals: static-checks.md section 13.
@@ -200,8 +200,10 @@ re-read the live text before treating this list as complete:
 - 5.4: VPN apps that do not comply.
 - 5.5: mobile device management apps, and "Apps offering configuration profiles",
   that do not comply.
-- 5.6: "Repeated manipulative or misleading behavior or other fraudulent conduct";
-  5.6.4 counts "excessive customer reports ... and excessive refund requests" against
+- 5.6: "Repeated manipulative or misleading behavior or other fraudulent conduct",
+  and the lead's general provision that the account "will be terminated" for
+  activities "not in accordance with the Developer Code of Conduct" (which covers
+  5.6.1 to 5.6.4); 5.6.4 counts "excessive customer reports ... and excessive refund requests" against
   the developer.
 - Developer Program License Agreement: section 3.1 item 2 (information given to
   Apple must be "current, true, accurate, supportable and complete", and failing to
@@ -232,7 +234,9 @@ or a paywall missing a disclosure are ordinary 2.5.19, 2.3, or 3.1.2 findings. W
 audit findings can reach the label: reviewer detection and obfuscated code
 (static-checks.md section 13), false prices and subscription bait-and-switch shown
 on affirmative evidence (section 6), review manipulation
-(section 14: filtered or incentivized prompts, not a plain custom prompt), personal
+(section 14: filtered or incentivized prompts; a plain custom prompt falls under
+5.6's general termination provision too, but this skill ranks it lower, an
+editorial judgment rather than an Apple exemption), personal
 data shared with third parties with no consent step (sections 8 and 10), missing UGC
 moderation in a generator app (special-categories.md), and review notes that
 misdescribe the submitted build (metadata-and-review-notes.md): one instance
