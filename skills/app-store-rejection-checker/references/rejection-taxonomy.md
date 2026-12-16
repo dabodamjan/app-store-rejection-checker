@@ -46,9 +46,12 @@ with a footnote that most appealed terminations were for fraud. Apple's May 20, 
 newsroom post adds that "Apple's systems" use AI to "analyze app similarity, and flag
 potentially problematic changes in app updates", and that the review team removed
 nearly 59,000 apps in 2025 for "bait-and-switch maneuvers", including apps "initially
-approved as standard games or utilities" that changed after approval. Those are the
-only published numbers on terminations; nothing says how many rejections or
-submissions precede one.
+approved as standard games or utilities" that changed after approval, and that Apple
+"rejected over 22,000 submissions for containing hidden or undocumented features" in
+2025 (a count under the rule's pre-October home in 2.3.1, out of more than 9.1
+million submissions reviewed; it gives a category total for one year, not a rate for
+2.5.19). Those are the only published numbers on terminations; nothing says how many
+rejections or submissions precede one.
 
 ## Ranked clusters
 
@@ -80,7 +83,8 @@ where Apple will not accept new submissions unless they offer a "meaningfully di
 or improved experience": dating, flashlight, sound effects, wallpaper, simple timers,
 fortune telling. Generic AI chatbots, image generators, and summarizers, and
 white-label or template output, are the community-reported hot zone. Mostly a
-first-submission trap. Semantic judgment, not static.
+first-submission trap. Mostly semantic judgment; the one static signal is several
+App Store targets built from the same sources (static-checks.md section 15).
 
 ### 3. Account creation without account deletion (5.1.1(v)): high confidence
 
@@ -134,8 +138,10 @@ account termination, and Apple's companion announcement ties the rule to
 "bait-and-switch" apps and cites 193K developer accounts terminated for fraud and
 abuse in the previous year. Treat a 2.5.19 finding that carries a concealment signal
 (reviewer detection, obfuscation, a switch that unhides a feature after approval) as
-account-level exposure, not a metadata nit: rank it by severity in the report even
-though its frequency is unknown. Dormant code with no such signal is an ordinary
+account-level exposure, not a metadata nit: rank it by severity in the report. Its
+frequency under 2.5.19 is unknown; Apple's one figure, over 22,000 submissions
+rejected for hidden or undocumented features in 2025 (primary-source numbers above),
+is a historical category count, not a rate. Dormant code with no such signal is an ordinary
 finding. Static signals: static-checks.md section 13.
 
 ### 9. UGC moderation and age rating (1.2, 2.3.6): medium confidence
@@ -163,14 +169,19 @@ Developer Code of Conduct. AI generators with no moderation set are the new expo
 
 Severity ranking in the report (SKILL.md Step 6) puts a finding that carries
 termination or Program-removal language above others at the same confidence, whatever
-its frequency. Text that names that consequence, all on the live page dated
-October 16, 2026, plus the license agreement as fetched 2026-11-05:
+its frequency. Text that names that consequence, as found on a full read of the
+live page dated October 16, 2026, plus the license agreement (version dated
+October 29, 2026), both rechecked for this list on 2026-12-16. Apple edits both;
+re-read the live text before treating this list as complete:
 
 - Introduction: trying "to trick the review process", stealing data, copying, or
   manipulating ratings or discovery gets the developer "expelled from the Apple
   Developer Program".
 - 1.2: egregious or repeated failure to moderate; failing to remediate after notice
   is a Developer Code of Conduct matter.
+- Section 3 (Business) introduction: attempts to "manipulate reviews, inflate your
+  chart rankings with paid, incentivized, filtered, or fake feedback" may end in
+  "expelling you from the Apple Developer Program".
 - 2.3.1(a): misleading marketing and "promoting a false price, whether within or
   outside of the App Store"; 2.3.1(b): "Egregious or repeated behavior".
 - 2.5.3: apps that transmit harmful code; "Egregious violations and repeat behavior".
@@ -188,10 +199,23 @@ October 16, 2026, plus the license agreement as fetched 2026-11-05:
 - 5.1.2(i): "Apps that share user data without user consent or otherwise complying
   with data privacy laws".
 - 5.4: VPN apps that do not comply.
-- 5.6: "Repeated manipulative or misleading behavior or other fraudulent conduct";
-  5.6.4 counts "excessive customer reports ... and excessive refund requests" against
+- 5.5: mobile device management apps, and "Apps offering configuration profiles",
+  that do not comply.
+- 5.6: "Repeated manipulative or misleading behavior or other fraudulent conduct"
+  leads to removal; separately, its third paragraph says "Your Developer Program
+  account will be terminated if you engage in activities or actions that are not in
+  accordance with the Developer Code of Conduct", with no repetition condition (it
+  offers a written improvement plan as the route to restoration). The conduct its
+  second paragraph names includes apps that "trick them into making unwanted
+  purchases", "raise prices in a tricky manner", or "charge for features or content
+  that are not delivered". 5.6.4 counts "excessive customer reports ... and
+  excessive refund requests" against
   the developer.
-- Developer Program License Agreement: section 3.2 item 6 (acts that interfere with
+- Developer Program License Agreement: section 3.1 item 2 (information given to
+  Apple must be "current, true, accurate, supportable and complete", and failing to
+  "respond promptly to Apple's questions regarding information You have provided"
+  "may be grounds for disabling or terminating Your Program membership"); section
+  3.2 item 6 (acts that interfere with
   the App Store, "bait-and-switch pricing, consumer misrepresentation, deceptive
   business practices"); section 3.2 item 5(3) (code that would "deceive regarding the
   identity, purpose, or behavior of the product, code, or program, including through
@@ -208,19 +232,25 @@ The label is conditional. A finding earns "account-level" only when the evidence
 matches the clause's condition, not when it touches the clause's subject: a
 concealment signal (reviewer detection, obfuscation, a switch that unhides a feature
 after approval), a false price shown on affirmative evidence (a reference price the
-developer confirms was never charged, a countdown with no configured offer behind
-it; a countdown that restarts on every launch is a 5.6 finding, and account-level
-only together with such a price), personal data shared with no consent step, or repetition the developer has
-confirmed. A price comparison the developer has not yet backed is an open question,
+developer confirms was never charged, a "save" figure no configured price supports),
+a deadline shown on affirmative evidence that it is not real (a countdown the code
+restarts while the same price stays on sale, or one the developer confirms ends no
+offer; a 5.6 finding, not a false price, whatever the price behind it), personal
+data shared with no consent step, or repetition the developer has confirmed. A
+price comparison the developer has not yet backed is an open question,
 not evidence. Dormant code with no concealment signal, an honest metadata mistake,
 or a paywall missing a disclosure are ordinary 2.5.19, 2.3, or 3.1.2 findings. Which
 audit findings can reach the label: reviewer detection and obfuscated code
-(static-checks.md section 13), false prices and subscription bait-and-switch shown
-on affirmative evidence (section 6), review manipulation
-(section 14), personal data shared with third parties with no consent step (sections
-8 and 10), missing UGC moderation in a generator app (special-categories.md), and
-review notes that describe a build the developer knows differs from the submitted
-one (metadata-and-review-notes.md). The pattern-of-submissions side (repeated
+(static-checks.md section 13), false prices, fake deadlines, and subscription
+bait-and-switch shown on affirmative evidence (section 6), review manipulation
+(section 14: filtered or incentivized prompts, not a plain custom prompt), personal
+data shared with third parties with no consent step (sections 8 and 10), missing UGC
+moderation in a generator app (special-categories.md), and review notes that
+misdescribe the submitted build (metadata-and-review-notes.md): one instance
+suffices when the developer confirms they knew the build differs, since that is
+"misrepresenting the nature of Your Application" under license agreement section
+11.2 item 7, and a confirmed repetition suffices under 2.3.1(b); an honest stale or
+mistaken note stays an ordinary 2.3.1(a) finding. The pattern-of-submissions side (repeated
 rejections, replacement apps, template portfolios) is not visible from a repository;
 the report can only name it when the developer says the app has been rejected
 before. Reported 2026 cases and the advice that follows: metadata-and-review-notes.md,
