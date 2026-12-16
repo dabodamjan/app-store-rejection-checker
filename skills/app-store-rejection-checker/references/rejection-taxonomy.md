@@ -248,8 +248,8 @@ audit findings can reach the label: reviewer detection and obfuscated code
 paid, and subscription bait-and-switch shown on affirmative evidence (section 6),
 review manipulation
 (section 14: filtered or incentivized prompts; a plain custom prompt falls under
-5.6's general termination provision too, but this skill ranks it lower, an
-editorial judgment rather than an Apple exemption), personal
+5.6's general termination provision too, but this skill ranks it lower and does
+not give it the label, an editorial judgment rather than an Apple exemption), personal
 data shared with third parties with no consent step (sections 8 and 10), missing UGC
 moderation in a generator app (special-categories.md), and review notes that
 misdescribe the submitted build (metadata-and-review-notes.md): one instance

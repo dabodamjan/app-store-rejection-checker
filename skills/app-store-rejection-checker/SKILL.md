@@ -279,7 +279,11 @@ Produce the report as markdown. Structure:
    false price or fake deadline actually shown, data shared with no consent, repetition the developer
    confirmed) and not only its subject. Say "account-level" in the title of such a
    finding; an honest metadata mistake or unreachable code with no concealment
-   signal does not get the label. Each finding:
+   signal does not get the label. One editorial exception: a plain custom review
+   prompt that neither filters nor rewards users falls under 5.6's general
+   termination provision, but this skill ranks it below the account-level findings
+   and its title does not get the label; cite the provision under "Why it matters"
+   instead. Each finding:
 
    ```
    ### [guideline number] short title
