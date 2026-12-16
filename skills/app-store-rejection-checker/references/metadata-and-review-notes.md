@@ -62,49 +62,62 @@ Contents:
   irrelevant phrases in name, subtitle, or keywords. On trademarks, the rule targets
   **unauthorized** or discovery-gaming use (other developers' trademarks or popular
   app names used without permission or with no relevant content in the app), not
-  every trademark reference (naming a service the app legitimately integrates with
-  is not itself a violation).
-- **Localized names, subtitles, and keywords (2.3.7, 4.1(c), 5.2.1)**: run this for
+  every trademark reference. Naming a service the app legitimately integrates with
+  is not itself a violation in the description; in the name, subtitle, and
+  keywords, third-party names follow the per-field rule in the next bullet, in
+  every locale including the primary one.
+- **Localized names, subtitles, and keywords (2.3, 2.3.7, 4.1(c))**: run this for
   every locale, not only the primary one. Sources: one `fastlane/metadata/<locale>/`
   folder per locale (`name.txt`, `subtitle.txt`, `keywords.txt`; values in
-  `default/` apply where a locale has none), or the pasted per-locale fields from
-  Step 2. A localized name is normal: App Store Connect's field description is "The
+  `default/` apply where a locale has none), plus any `name`, `subtitle`, or
+  `keywords` set in the `Deliverfile` or `Fastfile`, which take precedence over the
+  files; or the pasted per-locale fields from Step 2. Locales that exist in App
+  Store Connect but not in the repo are "not audited" unless the developer pastes
+  them. A localized name is normal: App Store Connect's field description is "The
   localized name of your app", and nothing in the guidelines requires the same name
   in every storefront. A translation or a generic descriptor ("Budget Tracker" in
-  the locale's language) is fine. The risk is what a locale adds that the primary
-  name does not have. For each locale, compare name and subtitle against the
-  primary locale and flag any word or phrase that is neither a translation nor a
-  generic description of what the app does, above all a company, product, or brand
-  name the app does not own. The finding tells the developer to look the phrase up
-  (is it a company, a product, a registered trademark?) and to trace where it came
-  from; ASO tool keyword suggestions are one source of such phrases. Citations,
-  from the live text: 2.3.7 bars packing metadata with "trademarked terms, popular
-  app names" and says subtitles should not "reference other apps"; 4.1(c): "You
+  the locale's language) is fine, and so is a brand the developer owns. Two passes.
+  First, apply the per-field rules below to every locale on its own, so a problem
+  shared by all locales is caught too. Second, compare each locale's name,
+  subtitle, and keywords against the primary locale and list any word or phrase
+  that is neither a translation, a generic description of what the app does, nor
+  the developer's own brand; the finding asks the developer to look it up (is it a
+  company, a product, a registered trademark?) and to trace where it came from. ASO
+  tool keyword suggestions are one source of such phrases. Citations, from the live
+  text: 2.3.7 says not to "pack any of your metadata with trademarked terms,
+  popular app names, pricing information, or other irrelevant phrases just to game
+  the system" and that subtitles should not "reference other apps"; 4.1(c): "You
   cannot use another developer's icon, brand, or product name in your app's icon
-  or name, without approval from the developer"; 5.2.1: don't include "misleading,
-  false, or copycat representations, names, or metadata". A real integration is
-  not a blanket exemption. Ask three separate questions for each third-party name:
-  is it relevant to what the app does; does the developer have permission to use
-  it; and what does that field's own rule say. Name: 4.1(c) requires the other
-  developer's approval for their brand in an app name, integration or not.
-  Subtitle: 2.3.7 says subtitles should not reference other apps, integration or
-  not. Keywords: see below. A localized name that describes a different
+  or name, without approval from the developer"; 2.3.1(a) makes marketing an app
+  "in a misleading way" grounds for removal. (5.2.1's "misleading, false, or
+  copycat representations, names, or metadata" clause is limited to the "app
+  bundle or developer name", so it does not reach a store-only localized title.)
+  Ask three separate questions for each third-party name: is it relevant to what
+  the app does; does the developer have permission to use it; and what does that
+  field's own rule say. Per field, integration or not: name, another developer's
+  brand needs that developer's approval (4.1(c)), and any other company's or
+  product's name that has nothing to do with the app is an irrelevant phrase under
+  2.3.7; subtitle, no reference to another app (2.3.7), and another company's
+  name is held to the same irrelevance test as in the name; keywords, App Store
+  Connect's keyword field help says "Names of other apps or companies aren't
+  allowed", and localized keywords are searchable in every country or region where
+  the App Store supports that language (localize-app-information help page).
+  Permission settles 4.1(c) only: a name that makes the app read as a different
   kind of app (a trading or investing name on a budgeting app) is a 2.3 accuracy
-  finding even with no brand in it. Keywords: App Store Connect's keyword field
-  help says "Names of other apps or companies aren't allowed", and localized
-  keywords are searchable in every country or region where the App Store supports
-  that language (localize-app-information help page), so check each locale's list
-  for them too. Confidence, scored per field: app name, review-risk without stated
-  permission from the brand owner (4.1(c)), judgment-call with it, so ask the
-  developer about permission before scoring; subtitle, review-risk for any
-  reference to another app, permission or not (2.3.7); keywords, review-risk for
-  any other app's or company's name (keyword field help); judgment-call for a
-  descriptor that may overstate the app. One developer
-  reported in November 2026 that a single localized name carrying an unrelated
+  finding with or without a brand in it, and with or without the brand owner's
+  approval. Confidence: name, review-risk for another developer's brand without
+  stated approval, judgment-call with it, so ask the developer about permission
+  before scoring; review-risk for an unrelated company's name or a name that
+  describes a different kind of app; subtitle, review-risk for any reference to
+  another app, permission or not, and for an unrelated company's name;
+  keywords, review-risk for any other app's or company's name; judgment-call for a
+  related, permitted company or product name in the subtitle that is not an app,
+  and for a descriptor that may overstate the app. Rank these by the report's usual severity
+  order; do not rank one down because it sits in a single secondary locale. One
+  developer reported in November 2026 that a localized name carrying an unrelated
   trading company's name was the reason Apple gave for upholding an account
   termination (recent-changes.md, October 16, 2026 revision); that is one report,
-  not a stated rule, but it is why a third-party name in any locale belongs near
-  the top of the findings.
+  not a stated rule.
 - **All-audiences metadata (2.3.8)**: icons, screenshots, and previews must be
   appropriate for a 4+ audience even when the app is rated higher; "for kids" wording
   is reserved for the Kids Category.
@@ -164,16 +177,17 @@ A broken login for the reviewer is functionally a completeness rejection. Verify
   developer's quotation). 5.6's live text says the account "will be terminated" for
   conduct outside the Code of Conduct, and the guidelines' "After You Submit"
   section says to "use App Store Connect to communicate directly with the App
-  Review team" about a rejection. Advice, not Apple policy: when the message does
-  not name the feature, reply in the message thread and ask which feature, screen,
-  or configuration Apple means before sending a build. When it does name it, fix
-  it and say in the reply what changed and why. Either way, remediation does not
-  wait on Apple: check every locale's metadata as well as the binary and fix what
-  you find. In the case a developer reported in November 2026, a fix-and-resubmit
+  Review team" about a rejection. Advice, not Apple policy: start right away by
+  auditing every locale's metadata as well as the binary and preparing fixes for
+  what you find; that work does not wait on Apple. When the message does not name
+  the feature, reply in the message thread and ask which feature, screen, or
+  configuration Apple means, and upload the new build once the reply lets it
+  address that. When the message does name it, fix it, upload, and say in the
+  reply what changed and why. In the case a developer reported in November 2026, a fix-and-resubmit
   (remote config removed, new build sent) was followed two to three days later by
   a termination notice. That sequence does not show the resubmission caused the
   termination, and the same account also had misleading metadata. The developer's
-  view that pushing the update was the mistake is his own guess; Apple's later
+  view that pushing the update was the mistake is their own guess; Apple's later
   questions were about the localized metadata and the config. Details:
   recent-changes.md, October 16, 2026 revision.
 

@@ -110,13 +110,14 @@ deadline, why the app's name in the Russian localization differed from the other
 storefronts and what the "suspicious remote config" was; the answers were ASO and an
 old configuration the latest binary no longer used. The termination stood, and the
 reason the developer reports was that the Russian title misled users: that one
-localization was named "<App Name>: Pocket Options", where the second half came
-from an ASO tool's keyword suggestion and is the name of an unrelated trading
-company, not on the App Store, that the developer never looked up. Reported effect:
+localization was named `<App Name>: Pocket Options`, where the second half came
+from an ASO tool's keyword suggestion and is one letter off Pocket Option, an
+unrelated trading company not on the App Store, which the developer never looked
+up. Reported effect:
 every app removed at once, running trials stopped converting, weekly subscriptions
 stopped renewing. What this adds to the checks, all inference from one case: audit
-every locale's name and subtitle for third-party names (metadata-and-review-notes.md,
-localized names), remove config left over from ended experiments (static-checks.md
+every locale's name, subtitle, and keywords for third-party names (metadata-and-review-notes.md,
+localized names), remove unused config left over from ended experiments (static-checks.md
 section 13), and answer a hidden-functionality warning in the message thread: ask
 which feature Apple means when the message does not name one, and when it does,
 fix it and say what changed (metadata-and-review-notes.md, the same section as the
@@ -124,8 +125,7 @@ warning). Source: the developer's own public posts on X (posts on X may not open
 without an account), read 2026-11-26:
 https://x.com/jdluk87/status/2123947040522784818 (Apple's two questions),
 https://x.com/jdluk87/status/2124660615591637127 (final decision),
-https://x.com/jdluk87/status/2122030394413637977 (effect on revenue). No Apple
-statement exists; nothing here is independently confirmed.
+https://x.com/jdluk87/status/2122030394413637977 (effect on revenue). Nothing here is independently confirmed.
 
 Separate but adjacent, from the October 5, 2026 iPhone Duo announcement: "Starting
 April 2027, any apps or games submitted will need to include screenshots for iPhone
