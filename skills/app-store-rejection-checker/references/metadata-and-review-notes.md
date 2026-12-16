@@ -28,8 +28,8 @@ Contents:
   "whether within or outside of the App Store", grounds for removal.
 - **IAP disclosure (2.3.2)**: if items, levels, or subscriptions require additional
   purchases, the description, screenshots, and previews must say so. For
-  subscriptions, the products' own display names and descriptions are listing copy
-  too: the subscriptions page says they display "in the Apple In-App Purchases
+  auto-renewable subscriptions, the products' own display names and descriptions
+  are listing copy too: the subscriptions page says they display "in the Apple In-App Purchases
   section of your app's product page" and asks for "a user-friendly,
   self-explanatory name that differentiates it from others in the group". A
   subscription name that carries a discount or "sale" is a price claim; check it
@@ -41,11 +41,12 @@ Contents:
   purchase's name is a price claim. For those other purchases, promotion adds the
   description, which App Store Connect's field reference says "displays under your
   In-App Purchase name on the App Store" only "If you make your In-App Purchase
-  available for promotion", plus a promotional image; a subscription's description
-  is listing copy whether or not it is promoted. For any promoted purchase, 2.3.2
+  available for promotion", plus a promotional image; an auto-renewable
+  subscription's description is listing copy whether or not it is promoted, a
+  non-renewing subscription's only when promoted. For any promoted purchase, 2.3.2
   requires the "Display Name, Screenshot and Description" to be "appropriate for a
   public audience" and that you "follow the guidance found in Promoting Your In-App
-  Purchases" (for subscriptions, a name that includes the duration;
+  Purchases" (for auto-renewable subscriptions, a name that includes the duration;
   static-checks.md section 6).
 - **Prices in metadata (2.3.1(a), 2.3.7, 2.3.14)**: two different rules, and a
   matching configured price cures only the first. Accuracy: 2.3.1(a) makes

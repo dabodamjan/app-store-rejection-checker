@@ -291,8 +291,12 @@ period."
   payments apply is misleading copy. It is not a finding when the copy names the
   regional exception, or when the plan is offered only in storefronts with
   immediate cancellation (Apple's support article on cancelling subscriptions names
-  Germany, Israel, South Africa, and Türkiye) and the copy points to that route;
-  ask which storefronts the plan is offered in when the repository does not say.
+  Germany, Israel, South Africa, and Türkiye) and the copy points to that route.
+  Judge each storefront's paywall separately: copy pointing to that route, shown
+  only to customers in those storefronts, is not a finding even when the same plan
+  is sold elsewhere; the paywalls for the other storefronts are checked on their own
+  copy. Ask which storefronts the plan is offered in, and which paywall each sees,
+  when the repository does not say.
   "Cancel anytime" on an upfront plan is
   not itself a finding; the subscriptions page asks apps to make it "easy for
   people to access the system-provided management UI where they can cancel".
@@ -361,10 +365,11 @@ period."
   never ships and can drift from App Store Connect, so confirm the live name with
   the developer before reporting it. Display names are listing copy for every
   purchase type (they show in the product page's In-App Purchases list).
-  Descriptions are listing copy for every subscription, since the subscriptions
-  page says a subscription's name, price, and description display "in the Apple
-  In-App Purchases section of your app's product page", and for other purchases
-  only when promoted (metadata-and-review-notes.md, IAP disclosure). A subscription
+  Descriptions are listing copy for every auto-renewable subscription, since the
+  subscriptions page says a subscription's name, price, and description display "in
+  the Apple In-App Purchases section of your app's product page", and for other
+  purchases, non-renewing subscriptions included, only when promoted
+  (metadata-and-review-notes.md, IAP disclosure). An auto-renewable subscription
   name with no duration, whether a discount word ("Sale" for an annual plan) or a
   generic label ("Premium Access"), misses the subscriptions page's ask for "a
   user-friendly, self-explanatory name" and Apple's promoting page's guidance, "For
@@ -372,7 +377,9 @@ period."
   real. For a promoted subscription that is a 2.3.2 finding (review-risk): 2.3.2
   requires promoted purchases to "follow the guidance found in Promoting Your
   In-App Purchases". For an unpromoted one, report it as a recommendation with
-  those citations, since Apple frames both as guidance there. An
+  those citations, since Apple frames both as guidance there. The duration ask
+  covers auto-renewable subscriptions only; a non-renewing subscription's name
+  without one is not a 2.3.2 finding on that ground. An
   unanswered question stays a judgment-call, reported as open; missing paperwork is
   not evidence of a false price. The finding becomes **review-risk** and
   account-level only on affirmative evidence that the price itself is false: a

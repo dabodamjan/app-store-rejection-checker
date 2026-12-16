@@ -29,7 +29,9 @@ honest confidence level.
   names developer-account termination (concealed features, false prices,
   subscription bait-and-switch, review manipulation) are labeled as such and ranked
   above other findings of the same confidence when the evidence matches the
-  clause's condition, because an appeal rarely restores a terminated account.
+  clause's condition, because an appeal rarely restores a terminated account. One
+  exception: a plain custom rating prompt that neither filters nor rewards users
+  cites the termination provision but ranks lower and goes unlabeled.
 - **Portable.** Written in the open Agent Skills format; Cursor, Codex CLI, and
   Gemini CLI run it too. See [Use with other agents](#use-with-other-agents).
 
