@@ -87,8 +87,9 @@ Build a picture of what the app actually is before judging it:
   `project.pbxproj`), `*.entitlements`, `PrivacyInfo.xcprivacy`, `*.storekit`.
 - Store metadata in the repo, if present: `fastlane/metadata/` (one folder per
   locale; read every locale, not only the primary, plus any metadata values set in
-  the `Deliverfile` or `Fastfile`, which override the files), marketing copy,
-  release notes.
+  the `Deliverfile` or `Fastfile`: a value set there for a specific locale overrides
+  that locale's file, while a `default` value, from config or `default/`, only fills
+  locales that have no value of their own), marketing copy, release notes.
 - Read enough source to know what the app does: app entry point, main views or view
   controllers, networking layer, any payment or auth code.
 
@@ -104,9 +105,12 @@ the iOS/iPadOS surface is audited and the other platforms are out of scope.
 
 If App Store Connect metadata is not in the repo, ask the user to paste the app name,
 subtitle, description, keywords (the primary language, then name, subtitle, and
-keywords for every localization, including any the repo lacks), age rating, screenshots description, creative assets
+keywords for every localization), age rating, screenshots description, creative assets
 (product page header and search result images or videos, if any are configured), and
-the App Review Information fields (notes and demo account). The metadata checks are
+the App Review Information fields (notes and demo account). If the repo holds only
+part of it, still ask for the primary language, the full list of localizations in
+App Store Connect, name, subtitle, and keywords for every localization the repo
+lacks, and any of the other fields above the repo does not carry. The metadata checks are
 real rejection surfaces; skipping them silently would understate risk. If the user
 declines, or there is no user to ask (a non-interactive or CI run), mark those checks
 "not audited" in the report and continue. Never invent metadata to audit.

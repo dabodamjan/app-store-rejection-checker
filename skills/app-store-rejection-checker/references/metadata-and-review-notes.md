@@ -68,10 +68,12 @@ Contents:
   every locale including the primary one.
 - **Localized names, subtitles, and keywords (2.3, 2.3.7, 4.1(c))**: run this for
   every locale, not only the primary one. Sources: one `fastlane/metadata/<locale>/`
-  folder per locale (`name.txt`, `subtitle.txt`, `keywords.txt`; values in
-  `default/` apply where a locale has none), plus any `name`, `subtitle`, or
-  `keywords` set in the `Deliverfile` or `Fastfile`, which take precedence over the
-  files; or the pasted per-locale fields from Step 2. Locales that exist in App
+  folder per locale (`name.txt`, `subtitle.txt`, `keywords.txt`), plus any `name`,
+  `subtitle`, or `keywords` set in the `Deliverfile` or `Fastfile`; or the pasted
+  per-locale fields from Step 2. A value set in config for a specific locale
+  overrides that locale's file; a `default` value, from config or `default/`, only
+  fills locales with no value of their own, so it never replaces an existing
+  localized file. Locales that exist in App
   Store Connect but not in the repo are "not audited" unless the developer pastes
   them. A localized name is normal: App Store Connect's field description is "The
   localized name of your app", and nothing in the guidelines requires the same name
@@ -181,9 +183,13 @@ A broken login for the reviewer is functionally a completeness rejection. Verify
   auditing every locale's metadata as well as the binary and preparing fixes for
   what you find; that work does not wait on Apple. When the message does not name
   the feature, reply in the message thread and ask which feature, screen, or
-  configuration Apple means, and upload the new build once the reply lets it
-  address that. When the message does name it, fix it, upload, and say in the
-  reply what changed and why. In the case a developer reported in November 2026, a fix-and-resubmit
+  configuration Apple means, but do not hold the fixes on the answer: the developer
+  in that thread reports asking directly and getting the same templated text back.
+  When the message does name it, fix it. Either way, whether a fix needs a new
+  build follows the rule above: a change in the binary needs a new upload, while a
+  fix to metadata, App Review Information, demo account access, or server-side
+  configuration (a demo account missing the role that unlocks a feature) can go
+  back on the same binary. Say in the reply what changed and why. In the case a developer reported in November 2026, a fix-and-resubmit
   (remote config removed, new build sent) was followed two to three days later by
   a termination notice. That sequence does not show the resubmission caused the
   termination, and the same account also had misleading metadata. The developer's
