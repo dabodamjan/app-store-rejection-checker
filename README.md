@@ -13,7 +13,7 @@ honest confidence level.
   actually link, privacy manifest and required-reason declarations, entitlements,
   export compliance, IAP and restore wiring, the paywall disclosures Apple's
   subscription rules require (the offer and the price after it, billed amount most
-  prominent, terms and privacy links in the app), the free-trial toggle that
+  prominent, terms and privacy links in the app and the listing), the free-trial toggle that
   subscription vendors report rejected since January 2026, price comparisons with
   no configured price or offer behind them, account deletion, App
   Tracking Transparency, ratings-prompt rules, web-wrapper fingerprints, and the
@@ -27,9 +27,9 @@ honest confidence level.
   feature get consent before sharing personal data with a third-party AI service.
 - **Account-level exposure called out.** Findings whose guideline or license clause
   names developer-account termination (concealed features, false prices,
-  subscription bait-and-switch, review manipulation) are ranked above everything
-  else and labeled as such when the evidence matches the clause's condition, because
-  an appeal rarely restores a terminated account.
+  subscription bait-and-switch, review manipulation) are labeled as such and ranked
+  above other findings of the same confidence when the evidence matches the
+  clause's condition, because an appeal rarely restores a terminated account.
 - **Portable.** Written in the open Agent Skills format; Cursor, Codex CLI, and
   Gemini CLI run it too. See [Use with other agents](#use-with-other-agents).
 
@@ -80,7 +80,7 @@ associated backend records, then re-run this audit.
 
 | Area | Examples |
 |---|---|
-| Completeness signals (2.1) | demo account and review notes quality, placeholder content, in-app purchases the reviewer's sandbox can actually load |
+| Completeness signals (2.1) | demo account and review notes quality, placeholder content, in-app purchase readiness for the reviewer's sandbox (agreement, product submission, identifiers; not the sandbox's live responses) |
 | Metadata accuracy (2.3.x) | description vs actual code, screenshots, creative assets, prices shown in metadata, category fit, name and keyword rules, age rating answers |
 | Hidden features (2.5.19) | reviewer detection, features shipped dark behind a switch, dormant code, obfuscated entry points, review-notes coverage of flags and experiments |
 | Payments (3.1.x) | digital goods outside IAP, restore purchases, trial and renewal disclosure, price prominence, trial toggles, false or tricky prices, loot box odds |

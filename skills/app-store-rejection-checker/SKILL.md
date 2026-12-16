@@ -78,6 +78,10 @@ When a finding depends on one of these surfaces, fetch the relevant page too:
 - Appeals: developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board
 - Submitting in-app purchases with a version:
   developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase
+- In-app purchase statuses:
+  developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-statuses
+- Demo accounts and required-hardware video:
+  developer.apple.com/help/app-review/before-submitting-for-review/complete-review
 - In-app purchases in review (sandbox, Paid Apps Agreement):
   developer.apple.com/help/app-review/before-submitting-for-review/configure-in-app-purchases
 
@@ -125,9 +129,11 @@ targets, or shared entitlements carrying their keys), state in the report that o
 the iOS/iPadOS surface is audited and the other platforms are out of scope.
 
 If App Store Connect metadata is not in the repo, ask the user to paste the app name,
-subtitle, description, keywords, age rating, screenshots description, creative assets
-(product page header and search result images or videos, if any are configured), and
-the App Review Information fields (notes and demo account). The metadata checks are
+subtitle, description, keywords, primary and secondary category, age rating,
+screenshots description, creative assets (product page header and search result
+images or videos, if any are configured), the support URL and privacy policy URL,
+the seller name, the privacy label answers, and the App Review Information fields
+(notes and demo account, with the demo account's subscription state). The metadata checks are
 real rejection surfaces; skipping them silently would understate risk. If the user
 declines, or there is no user to ask (a non-interactive or CI run), mark those checks
 "not audited" in the report and continue. Never invent metadata to audit.
@@ -148,7 +154,7 @@ mechanically verifiable surface:
 - Payments wiring: IAP vs external payment SDKs for digital goods, restore purchases,
   loot box odds, and the paywall disclosure checklist: the offer and the price
   billed after it, the billed amount as the most prominent price, terms and privacy
-  links in the app, the free-trial toggle (no published rule; subscription vendors
+  links in the app and the store listing, the free-trial toggle (no published rule; subscription vendors
   report rejections since January 2026), and price comparisons with no configured
   price or offer behind them (questions for the developer; account-level only on
   affirmative evidence).
@@ -163,7 +169,8 @@ mechanically verifiable surface:
   detection (a paywall that hides options on a sandbox receipt is the common shape),
   features shipped dark behind a switch, test switches readable in Release,
   unreachable screens still compiled in, obfuscated entry points.
-- Ratings prompts: custom rate-us UI instead of the system request (5.6.1), review
+- Ratings prompts: custom rate-us UI, including a custom pre-prompt in front of the
+  system request (5.6.1), review
   gating that filters who sees the prompt (Section 3 introduction, 5.6.3), access or
   rewards conditioned on rating (3.2.2(x)).
 
@@ -199,8 +206,8 @@ This is the part a linter cannot do. Read the code and the copy, then judge:
   remote configuration can all show the reviewer a screen that does not match
   Apple's purchase sheet. Say
   which of these the code can do, label the mismatch as an inference, and give the
-  test (run the paywall on a fresh sandbox tester). Details: static-checks.md
-  section 6.
+  test (run the paywall on a fresh sandbox tester, and on the demo account in the
+  expired-subscription state Apple asks for). Details: static-checks.md section 6.
 - **4.2 minimum functionality / 4.3 differentiation**: for thin apps, wrappers, and apps
   in categories Apple names as saturated (dating, flashlight, sound effects, wallpaper,
   simple timers, fortune telling), form a view on what this app does that existing apps
@@ -288,20 +295,21 @@ Produce the report as markdown. Structure:
    carry the taxonomy file's per-cluster labels (high, medium-high, medium
    confidence) into a finding.
 
-3. **Not checked**: list what this audit cannot see, in three groups so the reader
-   knows what each line rests on: what the run verified itself (a URL it fetched, a
-   file it read), what the developer supplied and the run took on their word (account
-   type, submission history, product status, which creative assets exist), and what
-   nobody checked. The third group at minimum: runtime crashes, restore-purchase
-   behavior, what the reviewer's sandbox account returns for product loading and
-   trial eligibility, live server content, OAuth flows, agreements in App Store
-   Connect, and anything driven by remote configuration. A fact the developer
-   supplied moves to the second group, not the first; a URL the run fetched moves to
-   the first. Never imply the third group was verified.
-4. **Verification note**: state that guideline citations were checked against the live
-   guidelines during this run, and list any section the live fetch could not confirm.
-   For each such section, say whether any finding quotes search-derived wording
-   instead, labeled as a secondary source; that labeled quote is acceptable only for
-   the truncated sections, per rule 4.
+3. **Not checked**: what the findings rest on without this run having verified it,
+   in two groups. First, what the developer supplied and the run took on their word
+   (account type, submission history, product status, agreement status, which
+   creative assets exist). Second, what nobody checked, at minimum: runtime crashes,
+   restore-purchase behavior, what the reviewer's sandbox account returns for
+   product loading and trial eligibility, live server content, OAuth flows, the
+   agreements in App Store Connect when the developer did not state their status,
+   and anything driven by remote configuration. A fact the developer supplied
+   belongs in the first group, never in the verification note. Never imply either
+   group was verified.
+4. **Verification note**: what the run verified itself. State that guideline
+   citations were checked against the live guidelines during this run, list the
+   other URLs it fetched and the files it read that findings depend on, and list any
+   section the live fetch could not confirm. For each such section, say whether any
+   finding quotes search-derived wording instead, labeled as a secondary source;
+   that labeled quote is acceptable only for the truncated sections, per rule 4.
 
 Do not pad the report. A clean area gets one line ("no findings in X"), not a section.
