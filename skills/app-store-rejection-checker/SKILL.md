@@ -89,9 +89,9 @@ Build a picture of what the app actually is before judging it:
   locale; read every locale, not only the primary, plus any metadata values set in
   the `Deliverfile` or `Fastfile`: a value set there for a specific locale overrides
   that locale's file, while a `default` value, from config or `default/`, fills
-  every locale with no local file or config value for that field, including locales
-  that exist only in App Store Connect, whose live text it replaces), marketing
-  copy, release notes.
+  locales with no value of their own and may reach locales that exist only in App
+  Store Connect; audit those as the metadata reference describes), marketing copy,
+  release notes.
 - Read enough source to know what the app does: app entry point, main views or view
   controllers, networking layer, any payment or auth code.
 

@@ -72,12 +72,11 @@ Contents:
   `subtitle`, or `keywords` set in the `Deliverfile` or `Fastfile`; or the pasted
   per-locale fields from Step 2. A value set in config for a specific locale
   overrides that locale's file; a `default` value, from config or `default/`, fills
-  every locale with no local file or config value for that field, so it never
-  replaces a localized file but does replace text that exists only in App Store
-  Connect. When a `default` value exists for a field, audit it as that field's value
-  in every App Store Connect locale without its own local file or config value.
-  Otherwise, locales that exist in App Store Connect but not in the repo are "not
-  audited" unless the developer pastes them. A localized name is normal: App Store Connect's field description is "The
+  locales with no value of their own, never a localized file. For a locale that
+  exists only in App Store Connect, audit the pasted live value (or mark it "not
+  audited") and the `default` too: fastlane 2.243.0 or later may write the
+  `default` there on an ordinary metadata upload, but a clean `default` never clears
+  the live value. A localized name is normal: App Store Connect's field description is "The
   localized name of your app", and nothing in the guidelines requires the same name
   in every storefront. A translation or a generic descriptor ("Budget Tracker" in
   the locale's language) is fine, and so is a brand the developer owns. Two passes.
