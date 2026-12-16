@@ -35,10 +35,14 @@ Contents:
   subscription name that carries a discount or "sale" is a price claim; check it
   like a price in a screenshot (Prices in metadata, below, and static-checks.md
   section 6). Read the names configured in App Store Connect, not a local
-  `.storekit` file, which never ships and may be stale. For other in-app purchases
-  the display name reaches the listing only when the purchase is promoted (2.3.2:
-  "Display Name, Screenshot and Description" must be "appropriate for a public
-  audience").
+  `.storekit` file, which never ships and may be stale. Other in-app purchases are
+  listing copy too: the product page's In-App Purchases list shows their display
+  names and prices whether or not they are promoted, so a discount word in any
+  purchase's name is a price claim. Promotion adds the description, which App
+  Store Connect's field reference says "displays under your In-App Purchase name
+  on the App Store" only "If you make your In-App Purchase available for
+  promotion", plus a promotional image; 2.3.2 then requires the "Display Name,
+  Screenshot and Description" to be "appropriate for a public audience".
 - **Prices in metadata (2.3.1(a), 2.3.7, 2.3.14)**: two different rules, and a
   matching configured price cures only the first. Accuracy: 2.3.1(a) makes
   "promoting a false price, whether within or outside of the App Store" grounds for
@@ -193,11 +197,12 @@ cannot infer from the binary:
 - For VPN or licensed categories: license information where a territory requires it
 - Every product, plan, price, flag, and experiment the notes name must exist in the
   submitted build and configuration. Notes promising a plan that is not configured,
-  or a demo video that shows functionality the submitted build no longer has (or
-  lacks what it added), are a 2.3.1(a) accuracy finding (features must be
-  "described with specificity"); report them as that. A video recorded on an older
+  or a demo video that shows functionality the submitted build no longer has, are
+  a 2.3.1(a) accuracy finding; report them as that. A video recorded on an older
   version that still shows the submitted functionality accurately is not a
-  finding. The account-level label follows the rule in rejection-taxonomy.md
+  finding, and neither is a video that predates a newly added feature: what
+  2.3.1(a) requires there is that the notes describe the new feature "with
+  specificity", so the finding, if any, is notes that leave it out. The account-level label follows the rule in rejection-taxonomy.md
   (account-level exposure): it applies when the developer confirms the notes
   describe something they knew the submitted build does not do, since one
   deliberate misdescription is "misrepresenting the nature of Your Application"
@@ -451,7 +456,8 @@ selected an Application will not relieve You of any of these responsibilities";
 section 4 lets Apple remove apps already on the store that do not comply with new
 or modified Program Requirements "at any time". The removal and termination
 sentences in 2.3.1(a), 2.5.19, 3.1.2(a), and 5.6 name no review stage, and Apple's
-May 2026 count of apps removed for changing after approval is in
+May 2026 count of apps removed for bait-and-switch (apps modified after review
+"with the intent of financial fraud", not every change made after approval) is in
 rejection-taxonomy.md. So a paywall or listing that passed review is not proof it
 complies; audit a live app's current state the same way. The other direction holds
 too: the text makes termination possible, not certain. 2.3.1(a) and 2.5.19 say
@@ -475,9 +481,10 @@ been rejected:
   in the notes with evidence instead.
 - Do not delete the app record and recreate it under a new bundle identifier, and do
   not submit a rebuilt variant in place of a rejected app without telling App Review
-  what it replaces; the replacement-app case above shows how that can read to Apple
-  whatever the intent, since its poster denies trying to evade review and still
-  received a notice.
+  what it replaces. In the replacement-app case above the poster denies trying to
+  evade review and still received a notice; the thread does not say how Apple read
+  the replacement (its author asks Apple for the reason), so treat it as a reason
+  for caution, not as Apple's stated interpretation.
 - A rejection whose own text names Program removal deserves a stop and a reply, not
   a quick fix-and-resubmit: 4.3(b) ("Repeated submissions of this kind"), 2.3.1(b),
   3.1.2(a), 5.6. An ordinary first rejection under 4.3(a) or 1.1 carries no such

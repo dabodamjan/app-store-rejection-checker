@@ -139,7 +139,7 @@ account termination, and Apple's companion announcement ties the rule to
 abuse in the previous year. Treat a 2.5.19 finding that carries a concealment signal
 (reviewer detection, obfuscation, a switch that unhides a feature after approval) as
 account-level exposure, not a metadata nit: rank it by severity in the report. Its
-frequency under 2.5.19 is unknown; Apple's one figure, over 22,000 submissions
+frequency under 2.5.19 is unknown; Apple's 2025 figure, over 22,000 submissions
 rejected for hidden or undocumented features in 2025 (primary-source numbers above),
 is a historical category count, not a rate. Dormant code with no such signal is an ordinary
 finding. Static signals: static-checks.md section 13.
@@ -205,7 +205,8 @@ re-read the live text before treating this list as complete:
   leads to removal; separately, its third paragraph says "Your Developer Program
   account will be terminated if you engage in activities or actions that are not in
   accordance with the Developer Code of Conduct", with no repetition condition (it
-  offers a written improvement plan as the route to restoration). The conduct its
+  offers a written improvement plan as the route to restoration). That provision
+  covers the whole Code of Conduct, 5.6.1 to 5.6.4 included. The conduct its
   second paragraph names includes apps that "trick them into making unwanted
   purchases", "raise prices in a tricky manner", or "charge for features or content
   that are not delivered". 5.6.4 counts "excessive customer reports ... and
@@ -235,15 +236,20 @@ after approval), a false price shown on affirmative evidence (a reference price 
 developer confirms was never charged, a "save" figure no configured price supports),
 a deadline shown on affirmative evidence that it is not real (a countdown the code
 restarts while the same price stays on sale, or one the developer confirms ends no
-offer; a 5.6 finding, not a false price, whatever the price behind it), personal
+offer; a 5.6 finding, not a false price, whatever the price behind it), a purchase
+sold on features every user already gets (the code shows its only listed benefits
+are free to all, or the developer confirms the claim), personal
 data shared with no consent step, or repetition the developer has confirmed. A
 price comparison the developer has not yet backed is an open question,
 not evidence. Dormant code with no concealment signal, an honest metadata mistake,
 or a paywall missing a disclosure are ordinary 2.5.19, 2.3, or 3.1.2 findings. Which
 audit findings can reach the label: reviewer detection and obfuscated code
-(static-checks.md section 13), false prices, fake deadlines, and subscription
-bait-and-switch shown on affirmative evidence (section 6), review manipulation
-(section 14: filtered or incentivized prompts, not a plain custom prompt), personal
+(static-checks.md section 13), false prices, fake deadlines, free features sold as
+paid, and subscription bait-and-switch shown on affirmative evidence (section 6),
+review manipulation
+(section 14: filtered or incentivized prompts; a plain custom prompt falls under
+5.6's general termination provision too, but this skill ranks it lower, an
+editorial judgment rather than an Apple exemption), personal
 data shared with third parties with no consent step (sections 8 and 10), missing UGC
 moderation in a generator app (special-categories.md), and review notes that
 misdescribe the submitted build (metadata-and-review-notes.md): one instance

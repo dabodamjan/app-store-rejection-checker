@@ -250,7 +250,12 @@ period."
   nothing joining them, is the shape the 2019 rejection text above describes. Prefer
   copy rendered from the product's offer data; a hard-coded sentence is not a
   finding on its own, but it goes stale the moment the offer changes in App Store
-  Connect, so note it.
+  Connect, so note it. A product sold with both upfront and monthly 12-month
+  commitment billing carries offers per billing plan (StoreKit: offers "are
+  specific to each billing plan"), so a trial may exist on one plan and not the
+  other. Check each plan's disclosure against that plan's own offers (the
+  `subscriptionOffers` of its pricing terms); an upfront plan shown without a trial
+  is not a missing disclosure when only the commitment plan has one.
 - **Billed amount most prominent** (review-risk): a per-month, per-week, or per-day
   breakdown of an annual price rendered larger than the annual amount, a price with
   no period attached, or a primary button that sells the trial ("Try for free",
@@ -265,15 +270,22 @@ period."
   annual price". The same test covers wording: "/month" or "cancel anytime" copy on
   a plan billed in full upfront, with the full amount absent or smaller, makes a
   yearly charge read as a monthly one. Decide how the plan bills from the purchase
-  call, not from the product's period alone: one yearly product can be sold upfront
-  (`purchase()`) or as a monthly subscription with a 12-month commitment
-  (`purchase(options: [.billingPlanType(.monthly)])`). For the commitment plan,
+  code, not from the product's period alone: one yearly product can be sold upfront
+  (`purchase()`) or as a monthly subscription with a 12-month commitment, chosen
+  either in the purchase call (`purchase(options: [.billingPlanType(.monthly)])`)
+  or, with StoreKit views, by a `.preferredSubscriptionPricingTerms` modifier on a
+  `SubscriptionStoreView` that picks the pricing terms whose `billingPlanType` is
+  `.monthly` (WWDC26 session 210). For the commitment plan,
   StoreKit's documentation says "You're required to display both the monthly
   billing price and the total commitment amount to the customer before they
   initiate a purchase" (the product's pricing terms carry both as
-  `billingDisplayPrice` and `commitmentInfo.price`), and cancelling stops the
-  annual renewal, not the remaining payments; "cancel anytime" on a commitment plan
-  without that qualifier is misleading copy. "Cancel anytime" on an upfront plan is
+  `billingDisplayPrice` and `commitmentInfo.price`), and "A cancellation applies to
+  the annual renewal, not to the remaining months in the commitment period". App
+  Store Connect's subscription availability help adds that a customer who cancels
+  keeps paying until the commitment is complete "(except in certain regions)", so
+  the remaining payments are the rule, not universal. "Cancel anytime" on a
+  commitment plan with no qualifier is misleading copy; accurate copy that names a
+  regional exception is not a finding. "Cancel anytime" on an upfront plan is
   not itself a finding; the subscriptions page asks apps to make it "easy for
   people to access the system-provided management UI where they can cancel".
 - **Trial copy that depends on an eligibility check** (judgment-call; an inference,
@@ -292,11 +304,12 @@ period."
   what the screen says with what the purchase sheet shows. Fix: keep the
   eligibility-based presentation and give the unknown and error paths an honest
   fallback that still carries the disclosure ("29.99 a year, renews automatically;
-  new subscribers get a 7-day free trial if eligible"). Avoid fallback copy that
-  promises the trial to anyone who "has not had one": the subscriptions page says
-  "Customers can redeem one introductory offer per subscription group", so a
-  customer who redeemed a paid introductory offer in the group is not eligible for
-  the trial either.
+  eligible subscribers get a 7-day free trial"). Avoid fallback copy that limits
+  the trial to new subscribers, since a lapsed subscriber who never redeemed an
+  introductory offer in the group is eligible too, or that promises it to anyone
+  who "has not had one": the subscriptions page says "Customers can redeem one
+  introductory offer per subscription group", so a customer who redeemed a paid
+  introductory offer in the group is not eligible for the trial either.
 - **Trial toggle** (review-risk, reported developer experience): a switch on the
   purchase screen that adds or removes a free trial. Apple published no rule, but
   subscription vendors report 3.1.2 rejections since mid-January 2026 quoting "The
@@ -314,7 +327,8 @@ period."
   subscriptions page says "your app and App Store metadata must include links to
   your Terms of Use and Privacy Policy." The privacy policy has its own App Store
   Connect field; the Terms of Use need a link in the description or a custom license
-  agreement set for that storefront. The listing check, with its citations, is in
+  agreement selected for that storefront (it applies only in the countries or
+  regions chosen for it). The listing check, with its citations, is in
   metadata-and-review-notes.md (Metadata checks, privacy policy and Terms of Use
   links); links present in the app but absent from the metadata are a finding of
   their own there.
@@ -337,12 +351,15 @@ period."
   fastlane IAP metadata (ask which standing price the discount is against). A local
   `.storekit` file is a lead, not evidence: Xcode's StoreKit testing configuration
   never ships and can drift from App Store Connect, so confirm the live name with
-  the developer before reporting it. Subscription names are listing copy (they
-  display "in the Apple In-App Purchases section of your app's product page",
-  subscriptions page); other purchases reach the listing only when promoted
-  (metadata-and-review-notes.md, IAP disclosure). A discount word in place of the
-  duration ("Sale" for an annual plan) also misses the subscriptions page's ask for
-  "a user-friendly, self-explanatory name", even when the discount is real. An
+  the developer before reporting it. Display names are listing copy for every
+  purchase type (they show in the product page's In-App Purchases list; the
+  descriptions show only for promoted purchases; metadata-and-review-notes.md, IAP
+  disclosure). A subscription name with no duration, whether a discount word
+  ("Sale" for an annual plan) or a generic label ("Premium Access"), misses the
+  subscriptions page's ask for "a user-friendly, self-explanatory name" and Apple's
+  promoting page's guidance, "For auto-renewable subscriptions, include the
+  duration", even when any discount is real; report it as a recommendation with
+  those citations, since Apple frames both as guidance, not a guideline. An
   unanswered question stays a judgment-call, reported as open; missing paperwork is
   not evidence of a false price. The finding becomes **review-risk** and
   account-level only on affirmative evidence that the price itself is false: a
@@ -377,7 +394,7 @@ period."
   until the developer says which offer it reflects, review-risk and account-level
   when they confirm none.
 - **Free features sold as paid** (judgment-call; review-risk when the code settles
-  it): a paywall bullet or lock icon that presents a feature every user already
+  it; account-level only on affirmative evidence, as below): a paywall bullet or lock icon that presents a feature every user already
   gets as something the purchase adds. Compare each paywall bullet and
   locked-looking control with the entitlement checks in code. The finding is the
   claim of exclusivity, not the overlap: a comparison table that ticks the same
@@ -385,22 +402,29 @@ period."
   everything Pro includes is not misleading when the screen does not say those
   features are Pro-only. A "Pro" badge on a screen with no entitlement check
   behind it, or a "Unlock X" bullet for an X every user has, tells the customer
-  they must pay for what is free. 3.1.2(c) asks the app to "clearly describe what
-  the user will get for the price", and 5.6 bars tricking customers "into making
-  unwanted purchases". Gating that lives on a server cannot be read from the repo;
+  they must pay for what is free. For a subscription, 3.1.2(c) asks the app to
+  "clearly describe what the user will get for the price"; for any purchase, 5.6
+  bars tricking customers "into making unwanted purchases". One mislabeled bullet
+  among real paid features is an ordinary finding. It reaches the account-level
+  label (5.6's third paragraph, rejection-taxonomy.md) only on affirmative
+  evidence: the code shows that everything the purchase lists is free to every
+  user (a lifetime unlock that unlocks nothing), or the developer confirms the
+  claim. Gating that lives on a server cannot be read from the repo;
   ask before calling a bullet free. The fix is to remove or reword the claim and say
   plainly what stays free. Do not recommend gating the feature without checking
   that it may be sold: 4.10 bars charging for built-in capabilities ("such as Push
-  Notifications, the camera, or the gyroscope"), and 3.1.2(a) says an app moving to
-  subscriptions "should not take away the primary functionality existing users have
-  already paid for".
+  Notifications, the camera, or the gyroscope"), and, when the gate would move the
+  feature into a subscription, 3.1.2(a) says an app moving to subscriptions "should
+  not take away the primary functionality existing users have already paid for".
 - **Scam and bait-and-switch language in 3.1.2(a)**: the live sentence reads "This
   includes apps that attempt to trick users into purchasing a subscription under
   false pretenses or engage in bait-and-switch and scam practices; these will be
   removed from the App Store and you may be removed from the Apple Developer
-  Program." Cite it with 5.6 on a false-price finding that has the affirmative
-  evidence above; it is what makes that finding account-level rather than a paywall
-  nit.
+  Program." 3.1.2 covers auto-renewable subscriptions only: cite it with 5.6 on a
+  subscription finding (false price, fake deadline, or free features sold as paid)
+  that has the affirmative evidence above, where it adds Program removal to the
+  paywall finding. For a one-time purchase, 2.3.1(a) and 5.6 carry the finding
+  alone.
 
 Calibration: a hard paywall with no free tier is not a finding; nothing in the live
 3.1.x text requires a free tier. A close control that is hard to find is a 5.6
@@ -532,9 +556,13 @@ finding at **judgment-call**: the audit cannot see which retention terms the dev
 has with the provider. Ask, and point at the provider's retention page and any
 zero-retention option. The definition covers "you and/or your third-party
 partners", so the provider's terms settle only half of it: a proxy or backend of the
-developer's own that logs or stores the prompts or files collects them too. The label
-can stay narrow only when the developer confirms that neither their own servers nor
-the provider keep the data beyond servicing the request; the page's separate
+developer's own that logs or stores the prompts or files collects them too. The
+page's additional guidance narrows "collect" to storing the data "in a readable
+form" beyond the time needed to service the request, so data kept only in a form
+neither the developer nor the provider can read (an encrypted backup whose keys
+never leave the device, for example) does not count. The label can stay narrow
+only when the developer confirms that neither their own servers nor the provider
+keep the data in readable form beyond servicing the request; the page's separate
 optional-disclosure criteria (all of which must be met) are the only other way out.
 
 ## 11. Web-wrapper fingerprints (4.2)
@@ -743,8 +771,12 @@ customer experience such as charts, search, reviews, or referrals".
 
 Static signals, each from source:
 
-- **Custom prompt UI** (review-risk; not account-level, since 5.6.1 names no
-  Program consequence): a hand-built "rate us" alert, sheet, or star control shown
+- **Custom prompt UI** (review-risk, ranked below the account-level findings):
+  5.6.1 itself names no Program consequence, but 5.6's third paragraph says the account "will
+  be terminated" for conduct "not in accordance with the Developer Code of
+  Conduct", and Apple publishes no exemption for a plain custom prompt. Placing it
+  below the filtered and incentivized cases is this skill's judgment, not Apple's
+  rule. The signal: a hand-built "rate us" alert, sheet, or star control shown
   proactively, or a prompt that opens the store's write-review URL (`itms-apps://`
   with `action=write-review`). A custom pre-prompt whose "Rate" button then calls
   the system request (`SKStoreReviewController.requestReview`,
@@ -805,9 +837,14 @@ they are submitted directly by the provider of the app's content" and names a si
 "picker" app as the alternative; 4.2.6 does not displace 4.3(a), so a portfolio of
 near-identical template apps under one account can meet both. A repository rarely
 holds every app an account ships, so ask whether the developer runs other
-near-identical apps under separate records; whether 4.3's Program-removal wording
-(4.3(b), "Repeated submissions of this kind") is in play depends on that pattern of
-submissions, which a repository cannot show. One developer reports 66 apps removed
+near-identical apps under separate records. 4.3(a) itself names no Program
+consequence. 4.3(b)'s "Repeated submissions of this kind may lead to removal from
+the Apple Developer Program" follows its own examples (apps "indistinguishable
+from what's already widely available" and "mediocre, low-quality, or low-effort"
+categories), so cite it only when the duplicates also fit that description, not
+for distinct, well-made variants such as one map app per city; the general
+pattern-of-submissions exposure (metadata-and-review-notes.md, repeated
+rejections section) depends on a history a repository cannot show. One developer reports 66 apps removed
 at once under 4.3 (metadata-and-review-notes.md, repeated rejections section); the
 developer calls them "Different products with different purposes" and says Apple
 named no comparison apps, so the report shows that 4.3 removals can arrive in bulk,
