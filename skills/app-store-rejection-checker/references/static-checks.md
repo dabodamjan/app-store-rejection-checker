@@ -687,8 +687,8 @@ Static signals, each from source:
   5.6.1 itself names no Program consequence, but 5.6's lead says the account "will
   be terminated" for conduct "not in accordance with the Developer Code of
   Conduct", and Apple publishes no exemption for a plain custom prompt. Placing it
-  below the filtered and incentivized cases is this skill's judgment, not Apple's
-  rule. The signal: a hand-built "rate us" alert, sheet, or star control shown
+  below the filtered and incentivized cases, without the "account-level" title
+  label (SKILL.md Step 6), is this skill's judgment, not Apple's rule. The signal: a hand-built "rate us" alert, sheet, or star control shown
   proactively, or a prompt that opens the store's write-review URL (`itms-apps://`
   with `action=write-review`). A custom pre-prompt whose "Rate" button then calls
   the system request (`SKStoreReviewController.requestReview`,
