@@ -116,9 +116,10 @@ Build a picture of what the app actually is before judging it:
 - Store metadata in the repo, if present: `fastlane/metadata/` (one folder per
   locale; read every locale, not only the primary, plus any metadata values set in
   the `Deliverfile` or `Fastfile`: a value set there for a specific locale overrides
-  that locale's file, while a `default` value, from config or `default/`, fills
-  locales with no value of their own and may reach locales that exist only in App
-  Store Connect; audit those as the metadata reference describes), marketing copy,
+  that locale's file, while a `default` value, from config or `default/`, fills a
+  field only in locales with no value of their own for that field, including fields
+  that exist only in App Store Connect; audit those as the metadata reference
+  describes), marketing copy,
   release notes.
 - Read enough source to know what the app does: app entry point, main views or view
   controllers, networking layer, any payment or auth code.

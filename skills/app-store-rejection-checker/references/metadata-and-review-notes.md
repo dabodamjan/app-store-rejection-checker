@@ -142,10 +142,11 @@ Contents:
   folder per locale (`name.txt`, `subtitle.txt`, `keywords.txt`), plus any `name`,
   `subtitle`, or `keywords` set in the `Deliverfile` or `Fastfile`; or the pasted
   per-locale fields from Step 2. A value set in config for a specific locale
-  overrides that locale's file; a `default` value, from config or `default/`, fills
-  locales with no value of their own, never a localized file. For a locale that
-  exists only in App Store Connect, audit the pasted live value (or mark it "not
-  audited") and the `default` too: fastlane 2.243.0 or later may write the
+  overrides that locale's file; a `default` value, from config or `default/`, fills a
+  field only in locales with no value of their own for that field, never a localized
+  file. Wherever a field exists only in App Store Connect, even in a locale with
+  other fields in the repo, audit the pasted live value (or mark it "not audited")
+  and the `default` too: fastlane 2.243.0 or later may write the
   `default` there on an ordinary metadata upload, but a clean `default` never clears
   the live value. A localized name is normal: App Store Connect's field description is "The
   localized name of your app", and nothing in the guidelines requires the same name
