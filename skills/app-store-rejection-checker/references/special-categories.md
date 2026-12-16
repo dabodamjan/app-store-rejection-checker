@@ -49,13 +49,14 @@ before making medical decisions."
 
 - Explicitly not permitted: apps claiming to take x-rays or measure blood pressure,
   body temperature, blood glucose, or blood oxygen using only device sensors.
-- **Sources and method visible in the app** (review-risk where the app makes a
-  health or accuracy claim; judgment-call for general wellness advice): the quoted
-  sentence is about "accuracy claims relating to health measurements", so apply it
-  where the app asserts something checkable about health: a reading, a verdict on a
-  food or product, a recommendation presented as medically grounded. Whether it
-  reaches ordinary lifestyle advice is not settled by the text; there the finding is
-  a judgment-call resting on reported experience. Developers report 1.4.1 rejections
+- **Sources and method visible in the app** (review-risk for a health measurement or
+  reading; judgment-call for food verdicts, recommendations, and wellness advice):
+  the quoted sentence is about "accuracy claims relating to health measurements",
+  so it applies directly where the app produces a reading or measurement. A verdict
+  on a food or product, or a recommendation presented as medically grounded, is not
+  a measurement; the text does not settle whether the sentence reaches it, and the
+  finding there rests on the first 1.4.1 sentence ("inaccurate data or
+  information") plus reported experience, so it stays a judgment-call. Developers report 1.4.1 rejections
   of diet and nutrition apps with the text "We are still unable to locate links to
   medical sources in the app" (developer.apple.com/forums/thread/760773, July 2024;
   the poster says every page of the in-app guide already linked to books and
@@ -71,9 +72,11 @@ before making medical decisions."
   screen reachable from the result or from Settings. Fix: a sources-and-method
   screen linked from where the verdict or recommendation is shown, naming the
   institutions or publications behind the data.
-- **Verdict wording as an accuracy claim** (review-risk): binary labels such as
-  "Safe" and "Dangerous", "Healthy" and "Unhealthy", applied to foods, products, or
-  readings are accuracy claims the app usually cannot validate. Prefer wording that
+- **Verdict wording as an accuracy claim** (judgment-call; review-risk when the label
+  is applied to a health reading or measurement): binary labels such as "Safe" and
+  "Dangerous", "Healthy" and "Unhealthy", applied to foods, products, or readings
+  assert more than the app can usually validate, which is the "inaccurate data or
+  information" exposure 1.4.1 opens with. Prefer wording that
   states what the data says ("high in X", "flagged", "not in our data"). The same
   claim in metadata (name, subtitle, screenshots, description) is a 2.3 accuracy
   finding; flag unsupported safety or health claims wherever they appear. Related:
@@ -94,14 +97,19 @@ before making medical decisions."
   whose "primary or secondary category is Health & Fitness or Medical", or that are
   "marked as containing frequent references to Medical or Treatment Information in
   the Age Rating questionnaire", a regulated-medical-device status is required before
-  a new app can be distributed there, and existing apps must declare by early 2027.
-  The help page (developer.apple.com/help/app-store-connect/manage-app-information/declare-regulated-medical-device-status/)
-  says "If your app doesn't provide any health or medical features, or access health
-  data to support non-health features, you should select No"; a Yes needs regulatory
-  details. The answer shows on the product page. Audit angle: if Step 2 found health
-  features and the category or age rating answer trips the trigger, ask whether the
-  declaration is answered; a missing one blocks distribution in those regions rather
-  than failing review.
+  a new app can be distributed there, and existing apps must declare by early 2027,
+  after which they can no longer submit updates without it. The rule for the answer
+  is in the announcement: "If your app is not a regulated medical device, you can
+  select No." That covers apps with health features too: a diet, nutrition, or
+  symptom app that is not a regulated device answers No. The help page
+  (developer.apple.com/help/app-store-connect/manage-app-information/declare-regulated-medical-device-status/)
+  adds that an app with no health or medical features should select No as well; a
+  Yes needs regulatory details. The answer shows on the product page. Audit angle:
+  the trigger is the category or the age rating answer, not the app's features, so
+  whenever either trips it (in a secondary category too), ask whether the status is
+  answered. A missing status blocks a new app's distribution in those regions; for
+  an existing app it is a to-do now and blocks updates after the early-2027
+  deadline. Neither is a review failure.
 - **Age rating answers for health content** (2.3.6): the questionnaire's "Health or
   Wellness Topics" covers "self-care or lifestyle recommendations" including "calorie
   tracking, dieting advice, or exercise recommendations" and rates 9+; "Medical or
