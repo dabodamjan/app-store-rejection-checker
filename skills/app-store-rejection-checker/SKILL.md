@@ -113,8 +113,14 @@ Build a picture of what the app actually is before judging it:
 - Dependencies: `Podfile.lock`, `Package.resolved`, `Cartfile.resolved`, vendored SDKs.
 - Configuration: every `Info.plist` (plus `INFOPLIST_KEY_*` entries inside
   `project.pbxproj`), `*.entitlements`, `PrivacyInfo.xcprivacy`, `*.storekit`.
-- Store metadata in the repo, if present: `fastlane/metadata/`, marketing copy, release
-  notes.
+- Store metadata in the repo, if present: `fastlane/metadata/` (one folder per
+  locale; read every locale, not only the primary, plus any metadata values set in
+  the `Deliverfile` or `Fastfile`: a value set there for a specific locale overrides
+  that locale's file, while a `default` value, from config or `default/`, fills a
+  field only in locales with no value of their own for that field, including fields
+  that exist only in App Store Connect; audit those as the metadata reference
+  describes), marketing copy,
+  release notes.
 - Read enough source to know what the app does: app entry point, main views or view
   controllers, networking layer, any payment or auth code.
 
@@ -137,7 +143,8 @@ targets, or shared entitlements carrying their keys), state in the report that o
 the iOS/iPadOS surface is audited and the other platforms are out of scope.
 
 If App Store Connect metadata is not in the repo, ask the user to paste the app name,
-subtitle, description, keywords, primary and secondary category, age rating and
+subtitle, description, keywords (the primary language, then name, subtitle, and
+keywords for every localization), primary and secondary category, age rating and
 the questionnaire answers behind it (the Medical or Treatment Information level in
 particular), the regulated medical device status if set, screenshots description,
 app previews, creative assets (product page header and search result images or
@@ -146,7 +153,11 @@ the seller name, the privacy label answers, each in-app purchase's display name,
 description, period, billing plans, and each billing plan's subscription offers as
 configured in App Store Connect, whether each purchase is promoted, and the
 App Review Information fields
-(notes and demo account, with the demo account's subscription state). The metadata checks are
+(notes and demo account, with the demo account's subscription state). If the repo
+holds only part of it, still ask for the primary language, the full list of
+localizations in App Store Connect, name, subtitle, and keywords for every
+localization the repo lacks, and any of the other fields above the repo does not
+carry. The metadata checks are
 real rejection surfaces; skipping them silently would understate risk. If the user
 declines, or there is no user to ask (a non-interactive or CI run), mark those checks
 "not audited" in the report and continue. Never invent metadata to audit.
@@ -204,7 +215,9 @@ This is the part a linter cannot do. Read the code and the copy, then judge:
   implement? Do screenshots (as described) show the app in use, or splash/marketing art?
   If the listing uses creative assets (2.3.14, since October 2026), do they stay on
   the app's actual content or brand, with no pricing, no unverifiable claims, and
-  nothing a 4+ audience should not see?
+  nothing a 4+ audience should not see? Does any locale's name, subtitle, or keywords
+  carry a third-party name or describe a different kind of app, whether added in one
+  locale or shared by all (metadata-and-review-notes.md, localized names)?
 - **2.5.19 hidden, dormant, or undocumented features** (moved out of 2.3.1 in
   October 2026, now with explicit account-termination language): is every feature in
   the binary reachable and documented for the reviewer? Look for debug switches live

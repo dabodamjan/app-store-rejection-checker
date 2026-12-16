@@ -752,6 +752,32 @@ Static signals, each from source, lockfiles, or build settings:
   the reviewer may land on must itself pass 3.1.2 and 2.1(b), and 2.3.1(a) wants it
   described. The fix is a review-notes line naming the variants and what
   each shows, plus confirming every variant is reachable in the submitted build.
+- **Leftover config from ended experiments** (judgment-call, as cleanup; review-risk
+  only when the key gates a whole screen, tab, or capability that the reviewer
+  cannot reach or that the review notes do not disclose, per the dark-shipped
+  features check above; a key that only reordered onboarding or swapped copy stays
+  a cleanup judgment-call, and with no review notes supplied it is a review-notes
+  to-do): a remote-config key, experiment name, or config fetch still in the
+  binary, or still served by the backend, after the test it belonged to ended.
+  Signals: keys in the defaults (`setDefaults`, bundled defaults plist) or
+  `configValue(forKey:)` / `getValue` calls whose names mark a finished test
+  (`onboarding_ab_v2`, `exp_`, `test_`, `variant_`); a config URL or endpoint
+  fetched at launch whose result no code path reads; flags whose every branch but
+  one is unreachable. Ask the developer which experiments are live and compare. A
+  key served only by the backend leaves no trace in the repo: ask for the
+  backend's current key list (names only, values redacted) or mark that half "not
+  audited". The text says nothing about leftover config; the case for removing it
+  is that 2.5.19 asks for functionality "clear to end users and App Review", and a
+  developer reported in November 2026 that Apple's appeal questions asked what a
+  "suspicious remote config" the app pulled was, after the experiment had ended
+  (recent-changes.md, October 16, 2026 revision). Fix: first confirm the key is
+  truly unused. An ended experiment whose winning variant was rolled out to all
+  users is now the live configuration, not leftover: keep its value (or move it
+  into code) and describe it if it gates a feature. For a truly unused key, delete
+  it, its defaults, and the dead branches in the binary, and stop serving it from
+  the backend; remove the fetch itself only when it carries nothing else, since one
+  fetch often loads live settings too. Unused config is removed, not left switched
+  off.
 - **Regional or account gating** (judgment-call; review-risk when the gated branch
   is a whole screen or capability the reviewer cannot reach): feature branches on
   `Storefront.current`, `SKStorefront.countryCode`, `Locale.current.region`, or the
