@@ -27,7 +27,26 @@ Contents:
   static-checks.md section 13. 2.3.1(a) itself still makes misleading marketing,
   "whether within or outside of the App Store", grounds for removal.
 - **IAP disclosure (2.3.2)**: if items, levels, or subscriptions require additional
-  purchases, the description, screenshots, and previews must say so.
+  purchases, the description, screenshots, and previews must say so. For
+  subscriptions, the products' own display names and descriptions are listing copy
+  too: the subscriptions page says they display "in the Apple In-App Purchases
+  section of your app's product page" and asks for "a user-friendly,
+  self-explanatory name that differentiates it from others in the group". A
+  subscription name that carries a discount or "sale" is a price claim; check it
+  like a price in a screenshot (Prices in metadata, below, and static-checks.md
+  section 6). Read the names configured in App Store Connect, not a local
+  `.storekit` file, which never ships and may be stale. Other in-app purchases are
+  listing copy too: the product page's In-App Purchases list shows their display
+  names and prices whether or not they are promoted, so a discount word in any
+  purchase's name is a price claim. For those other purchases, promotion adds the
+  description, which App Store Connect's field reference says "displays under your
+  In-App Purchase name on the App Store" only "If you make your In-App Purchase
+  available for promotion", plus a promotional image; a subscription's description
+  is listing copy whether or not it is promoted. For any promoted purchase, 2.3.2
+  requires the "Display Name, Screenshot and Description" to be "appropriate for a
+  public audience" and that you "follow the guidance found in Promoting Your In-App
+  Purchases" (for subscriptions, a name that includes the duration;
+  static-checks.md section 6).
 - **Prices in metadata (2.3.1(a), 2.3.7, 2.3.14)**: two different rules, and a
   matching configured price cures only the first. Accuracy: 2.3.1(a) makes
   "promoting a false price, whether within or outside of the App Store" grounds for
@@ -49,6 +68,24 @@ Contents:
   sentence, backed by Apple's preview guidance ("Don't include specific prices, as
   pricing and currencies vary across regions", developer.apple.com/app-store/app-previews/).
   The in-app side is in static-checks.md section 6.
+- **Privacy policy and Terms of Use links (5.1.1(i); subscriptions page)**: two
+  rules with two citations. Privacy, every app, 5.1.1(i): "All apps must include a
+  link to their privacy policy in the App Store Connect metadata field and within
+  the app in an easily accessible manner"; a missing link in either place, or an
+  in-app link only reachable through a hidden or unlabeled menu, is a review-risk
+  5.1.1(i) finding. Terms, auto-renewable subscriptions only: the subscriptions page
+  (developer.apple.com/app-store/subscriptions/) says "your app and App Store
+  metadata must include links to your Terms of Use and Privacy Policy". Cite
+  3.1.2(c), whose last sentence carries Schedule 2 of the license agreement into
+  the guideline, and quote the subscriptions page for the listing half, since no
+  guideline sentence states it. Apple's license agreement help page
+  (developer.apple.com/help/app-store-connect/manage-app-information/provide-a-custom-license-agreement)
+  says that with no custom EULA "the license agreement link isn't shown on your App
+  Store product page", and a custom EULA applies only in the countries or regions
+  selected for it (step 6). So a storefront with neither a custom EULA selected for
+  it nor a Terms of Use link in that localization's description shows no terms link:
+  a review-risk finding. Ask which applies when the metadata was not supplied. The
+  in-app side is static-checks.md section 6.
 - **Category (2.3.5)**: "Select the most appropriate category for your app ... If
   you're way off base, we may change the category for you." Apple's category
   definitions page (developer.apple.com/app-store/categories/) adds that "Choosing
@@ -124,14 +161,8 @@ Checks, each on the metadata the developer supplied:
   marketing copy, and the app itself offers one too (a contact or support row, a
   mail link, a feedback form): 1.5 names both "your app and its Support URL". The
   in-app side is readable from the code.
-- Subscription apps: the metadata carries links to the Terms of Use and the privacy
-  policy, which the subscriptions page requires in "your app and App Store metadata"
-  (static-checks.md section 6, terms and privacy links). The privacy policy URL field
-  covers one; for the other, look for a Terms of Use link in the description or ask
-  whether a custom license agreement is set, and in which countries or regions: it
-  covers only the ones selected for it, so a storefront that sells the subscription
-  outside that selection still needs the description link. Missing from the
-  metadata in any such storefront: review-risk.
+- Privacy policy and, for subscription apps, Terms of Use links in the listing:
+  checked under Metadata checks above (privacy policy and Terms of Use links).
 - The seller name, legal entity, and support contact match the app's actual
   publisher, and the privacy policy names the real data recipients (static-checks.md
   sections 9 and 10 for the AI and analytics cases). Judgment-call; the audit cannot
@@ -390,7 +421,11 @@ will take longer to complete." 2.3.1(b): "Egregious or repeated behavior is grou
 for removal from the Apple Developer Program." 4.3(b): "Repeated submissions of this
 kind may lead to removal from the Apple Developer Program." 5.6: "Repeated
 manipulative or misleading behavior or other fraudulent conduct will lead to your
-removal from the Apple Developer Program." Apple's 2025 transparency report
+removal from the Apple Developer Program." 5.6 goes further in its third paragraph,
+with no repetition condition: "Your Developer Program account will be terminated if
+you engage in activities or actions that are not in accordance with the Developer
+Code of Conduct", followed by a route back through a written improvement plan.
+Apple's 2025 transparency report
 (apple.com/legal/app-store/transparency/2025/) counts 193,035 developer accounts
 terminated, 10,127 termination appeals, and 499 restorations; its footnote says most
 appealed terminations were for fraud. Apple publishes no number of rejections that
@@ -418,6 +453,26 @@ responses in App Store Connect" (developer.apple.com/forums/thread/804267, Octob
 2025; developer.apple.com/forums/thread/767063, October 2024, where the notice
 referred to one dated binary submission). Treat all of them as the shape of the
 risk, not as thresholds.
+
+Approval does not settle any of this. Section 6.9 of the license agreement
+(fetched 2026-11-24): "The fact that Apple may have reviewed, tested, approved or
+selected an Application will not relieve You of any of these responsibilities";
+section 4 lets Apple remove apps already on the store that do not comply with new
+or modified Program Requirements "at any time". The removal and termination
+sentences in 2.3.1(a), 2.5.19, 3.1.2(a), and 5.6 name no review stage, and Apple's
+May 2026 count of apps removed for bait-and-switch (apps modified after review
+"with the intent of financial fraud", not every change made after approval) is in
+rejection-taxonomy.md. So a paywall or listing that passed review is not proof it
+complies; audit a live app's current state the same way. The other direction holds
+too: the text makes termination possible, not certain. 2.3.1(a) and 2.5.19 say
+"grounds for" and 3.1.2(a) says "may be removed"; 5.6 is the strongest wording,
+since its third paragraph says the account "will be terminated" for conduct
+not in accordance with the Developer Code of Conduct, with no repetition needed, so a single confirmed fake deadline
+or false price carries that text. The license agreement's section 11.2 makes
+termination effective "upon notice from Apple", so it runs through a notice Apple
+decides to send, and 5.6 itself describes a restoration route. Report the clause
+as written, never as a certain outcome of a first offence, and never play a 5.6
+exposure down as needing repetition.
 
 What this means for the audit's advice, when the developer says the app has already
 been rejected:

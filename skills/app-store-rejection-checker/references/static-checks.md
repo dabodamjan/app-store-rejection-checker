@@ -31,6 +31,7 @@ Contents:
 12. [Dynamic code and deprecated APIs](#12-dynamic-code-and-deprecated-apis)
 13. [Hidden, dormant, and undocumented features (2.5.19)](#13-hidden-dormant-and-undocumented-features-2519)
 14. [Ratings prompts (5.6.1, 3.2.2(x))](#14-ratings-prompts-561-322x)
+15. [Near-duplicate app targets (4.3(a))](#15-near-duplicate-app-targets-43a)
 
 ## 1. Permission purpose strings
 
@@ -249,16 +250,52 @@ period."
   nothing joining them, is the shape the 2019 rejection text above describes. Prefer
   copy rendered from the product's offer data; a hard-coded sentence is not a
   finding on its own, but it goes stale the moment the offer changes in App Store
-  Connect, so note it.
-- **Billed amount most prominent** (review-risk): a per-month or per-day breakdown of
-  an annual price rendered larger than the annual amount, a price with no period
-  attached, or a primary button that sells the trial ("Try for free", "Continue with
-  free trial") while the billed amount sits small or elsewhere. The comparison is
-  within each plan: the amount Apple will charge for that plan, with its period,
-  outranks that plan's breakdown, savings, and trial elements. A screen offering
-  several plans can show each plan's billed total prominently; a monthly plan's
-  price set larger than the annual plan's total is not by itself the finding, while
-  the annual plan's "per month" figure set larger than its own total is.
+  Connect, so note it. A product sold with both upfront and monthly 12-month
+  commitment billing carries offers per billing plan (StoreKit: offers "are
+  specific to each billing plan"), so a trial may exist on one plan and not the
+  other. Check each plan's disclosure against that plan's own offers (the
+  `subscriptionOffers` of its pricing terms); an upfront plan shown without a trial
+  is not a missing disclosure when only the commitment plan has one. The offers
+  are configured in App Store Connect, not in the code: take each plan's offers
+  from Step 2's answers, and if they are missing, mark the per-plan comparison
+  unchecked rather than guessing which plan carries the trial.
+- **Billed amount most prominent** (review-risk): a per-month, per-week, or per-day
+  breakdown of an annual price rendered larger than the annual amount, a price with
+  no period attached, or a primary button that sells the trial ("Try for free",
+  "Continue with free trial") while the billed amount sits small or elsewhere. The
+  comparison is within each plan: the amount Apple will charge for that plan, with
+  its period, outranks that plan's breakdown, savings, and trial elements. A screen
+  offering several plans can show each plan's billed total prominently; a monthly
+  plan's price set larger than the annual plan's total is not by itself the finding,
+  while the annual plan's "per month" figure set larger than its own total is. The
+  subscriptions page allows a breakdown "equivalent to or a savings when compared to
+  weekly or monthly subscriptions" only "in a subordinate position and size to the
+  annual price". The same test covers wording: "/month" or "cancel anytime" copy on
+  a plan billed in full upfront, with the full amount absent or smaller, makes a
+  yearly charge read as a monthly one. Decide how the plan bills from the purchase
+  code, not from the product's period alone: one yearly product can be sold upfront
+  (`purchase()`) or as a monthly subscription with a 12-month commitment, chosen
+  either in the purchase call (`purchase(options: [.billingPlanType(.monthly)])`)
+  or, with StoreKit views, by a `.preferredSubscriptionPricingTerms` modifier on a
+  `SubscriptionStoreView` that picks the pricing terms whose `billingPlanType` is
+  `.monthly` (WWDC26 session 210). For the commitment plan,
+  StoreKit's documentation says "You're required to display both the monthly
+  billing price and the total commitment amount to the customer before they
+  initiate a purchase" (the product's pricing terms carry both as
+  `billingDisplayPrice` and `commitmentInfo.price`), and "A cancellation applies to
+  the annual renewal, not to the remaining months in the commitment period". App
+  Store Connect's subscription availability help adds that a customer who cancels
+  keeps paying until the commitment is complete "(except in certain regions)", so
+  the remaining payments are the rule, not universal. "Cancel anytime" with no
+  qualifier on a commitment plan sold in any storefront where the remaining
+  payments apply is misleading copy. It is not a finding when the copy names the
+  regional exception, or when the plan is offered only in storefronts with
+  immediate cancellation (Apple's support article on cancelling subscriptions names
+  Germany, Israel, South Africa, and Türkiye) and the copy points to that route;
+  ask which storefronts the plan is offered in when the repository does not say.
+  "Cancel anytime" on an upfront plan is
+  not itself a finding; the subscriptions page asks apps to make it "easy for
+  people to access the system-provided management UI where they can cancel".
 - **Trial copy that depends on an eligibility check** (judgment-call; an inference,
   so give the test): showing trial copy only to customers who are eligible is
   correct, and StoreKit's `isEligibleForIntroOffer` returns a plain Bool, so the
@@ -297,13 +334,12 @@ period."
   screen the reviewer judges, not a requirement. The listing needs them too: the
   subscriptions page says "your app and App Store metadata must include links to
   your Terms of Use and Privacy Policy." The privacy policy has its own App Store
-  Connect field; for the Terms of Use, check the description for a link or ask
-  whether a custom license agreement is set in App Store Connect. A custom license
-  agreement applies only in the countries or regions selected for it (Apple's
-  custom license agreement instructions, step 6), so ask which ones are selected:
-  every storefront that sells the subscription and falls outside that selection
-  still needs the Terms of Use link in the description. Links present in the app
-  but absent from the metadata are a finding of their own (Step 5).
+  Connect field; the Terms of Use need a link in the description or a custom license
+  agreement selected for that storefront (it applies only in the countries or
+  regions chosen for it). The listing check, with its citations, is in
+  metadata-and-review-notes.md (Metadata checks, privacy policy and Terms of Use
+  links); links present in the app but absent from the metadata are a finding of
+  their own there.
 - **False or tricky prices** (cite 2.3.1(a) and 5.6): 2.3.1(a) makes "promoting a
   false price, whether within or outside of the App Store" grounds for removal "and
   termination of your developer account"; 5.6 says apps should never "trick them
@@ -317,26 +353,91 @@ period."
   the price history); a permanent discount badge (ask what the higher price is and
   when it is in force); "today only" or countdown copy driven by a constant, a
   first-launch timestamp, or a remote flag (ask which configured offer it
-  reflects); price text that does not come from the product's own price data. An
+  reflects); price text that does not come from the product's own price data; an
+  in-app purchase display name or description that carries a discount ("70% OFF
+  Yearly", "Sale", "Limited offer") as configured in App Store Connect or in
+  fastlane IAP metadata (ask which standing price the discount is against). A local
+  `.storekit` file is a lead, not evidence: Xcode's StoreKit testing configuration
+  never ships and can drift from App Store Connect, so confirm the live name with
+  the developer before reporting it. Display names are listing copy for every
+  purchase type (they show in the product page's In-App Purchases list).
+  Descriptions are listing copy for every subscription, since the subscriptions
+  page says a subscription's name, price, and description display "in the Apple
+  In-App Purchases section of your app's product page", and for other purchases
+  only when promoted (metadata-and-review-notes.md, IAP disclosure). A subscription
+  name with no duration, whether a discount word ("Sale" for an annual plan) or a
+  generic label ("Premium Access"), misses the subscriptions page's ask for "a
+  user-friendly, self-explanatory name" and Apple's promoting page's guidance, "For
+  auto-renewable subscriptions, include the duration", even when any discount is
+  real. For a promoted subscription that is a 2.3.2 finding (review-risk): 2.3.2
+  requires promoted purchases to "follow the guidance found in Promoting Your
+  In-App Purchases". For an unpromoted one, report it as a recommendation with
+  those citations, since Apple frames both as guidance there. An
   unanswered question stays a judgment-call, reported as open; missing paperwork is
   not evidence of a false price. The finding becomes **review-risk** and
-  account-level only on affirmative evidence that the presentation misleads: a
-  reference price the developer confirms was never charged, a countdown or "ends
-  today" with no configured offer behind it, a "save" figure that matches no
-  arithmetic on the configured prices. Then cite 3.1.2(a) as below. "Outside of the
-  App Store" means screenshots, ads, and creative assets count too
-  (metadata-and-review-notes.md). One developer report ties an account termination
-  for "misleading auto-renewable subscription practices" to a paywall whose owner
-  later found a reference-price strikethrough and a hard-to-dismiss win-back screen
-  (developer.apple.com/forums/thread/839800, July 2026; the developer's own
-  attribution, Apple named no screen).
+  account-level only on affirmative evidence that the price itself is false: a
+  reference price the developer confirms was never charged, a "save" figure that
+  matches no arithmetic on the configured prices, a discount in a product name
+  against a price the developer confirms was never in force. Then cite 3.1.2(a) as
+  below when the product is a subscription; for a one-time purchase, 2.3.1(a) and
+  5.6 alone. A deadline with no offer behind it is the next bullet's finding, not a
+  false price. "Outside of the App Store" means screenshots, ads, and creative
+  assets count too (metadata-and-review-notes.md). One developer report ties an
+  account termination for "misleading auto-renewable subscription practices" to a
+  paywall whose owner later found a reference-price strikethrough and a
+  hard-to-dismiss win-back screen (developer.apple.com/forums/thread/839800, July
+  2026; the developer's own attribution, Apple named no screen).
+- **Fake deadline** (cite 5.6): a countdown, "ends today", or "last chance" over a
+  price that stays on sale after it. 5.6 bars apps that "trick them into making
+  unwanted purchases" and "any other manipulative practices within or outside of
+  the app", and its third paragraph says the account "will be terminated" for
+  conduct not in accordance with the code; a deadline that is not real is that
+  conduct whatever the price behind it, so it is a 5.6 finding, never a false-price
+  one, and a real standing price does not cure it. The code can settle one shape: a
+  deadline computed from the current launch or view appearance (`Date()` plus a
+  fixed interval in `onAppear`, `viewDidLoad`, or app start) with no persisted
+  start, or a persisted start the code resets on launch, while the same product and
+  price stay offered after zero and on the next launch. That is **review-risk** and
+  account-level on the code alone. A locally started timer is not enough by itself:
+  when the offer behind it disappears at zero and stays gone (a session-only price
+  the code withdraws, or eligibility the server enforces), the deadline is real;
+  read what happens at zero before reporting, and ask when a server decides it. A
+  countdown anchored to a configured offer's end date, or to a first-launch time
+  stored once and never reset, is the question in the previous bullet: judgment-call
+  until the developer says which offer it reflects, review-risk and account-level
+  when they confirm none.
+- **Free features sold as paid** (judgment-call; review-risk when the code settles
+  it; account-level only on affirmative evidence, as below): a paywall bullet or lock icon that presents a feature every user already
+  gets as something the purchase adds. Compare each paywall bullet and
+  locked-looking control with the entitlement checks in code. The finding is the
+  claim of exclusivity, not the overlap: a comparison table that ticks the same
+  feature under both Free and Pro describes it accurately, and a bullet list of
+  everything Pro includes is not misleading when the screen does not say those
+  features are Pro-only. A "Pro" badge on a screen with no entitlement check
+  behind it, or a "Unlock X" bullet for an X every user has, tells the customer
+  they must pay for what is free. For a subscription, 3.1.2(c) asks the app to
+  "clearly describe what the user will get for the price"; for any purchase, 5.6
+  bars tricking customers "into making unwanted purchases". One mislabeled bullet
+  among real paid features is an ordinary finding. It reaches the account-level
+  label (5.6's third paragraph, rejection-taxonomy.md) only on affirmative
+  evidence: the code shows that everything the purchase lists is free to every
+  user (a lifetime unlock that unlocks nothing), or the developer confirms the
+  claim. Gating that lives on a server cannot be read from the repo;
+  ask before calling a bullet free. The fix is to remove or reword the claim and say
+  plainly what stays free. Do not recommend gating the feature without checking
+  that it may be sold: 4.10 bars charging for built-in capabilities ("such as Push
+  Notifications, the camera, or the gyroscope"), and, when the gate would move the
+  feature into a subscription, 3.1.2(a) says an app moving to subscriptions "should
+  not take away the primary functionality existing users have already paid for".
 - **Scam and bait-and-switch language in 3.1.2(a)**: the live sentence reads "This
   includes apps that attempt to trick users into purchasing a subscription under
   false pretenses or engage in bait-and-switch and scam practices; these will be
   removed from the App Store and you may be removed from the Apple Developer
-  Program." Cite it with 5.6 on a false-price finding that has the affirmative
-  evidence above; it is what makes that finding account-level rather than a paywall
-  nit.
+  Program." 3.1.2 covers auto-renewable subscriptions only: cite it with 5.6 on a
+  subscription finding (false price, fake deadline, or free features sold as paid)
+  that has the affirmative evidence above, where it adds Program removal to the
+  paywall finding. For a one-time purchase, 2.3.1(a) and 5.6 carry the finding
+  alone.
 
 Calibration: a hard paywall with no free tier is not a finding; nothing in the live
 3.1.x text requires a free tier. A close control that is hard to find is a 5.6
@@ -684,7 +785,7 @@ customer experience such as charts, search, reviews, or referrals".
 Static signals, each from source:
 
 - **Custom prompt UI** (review-risk, ranked below the account-level findings):
-  5.6.1 itself names no Program consequence, but 5.6's lead says the account "will
+  5.6.1 itself names no Program consequence, but 5.6's third paragraph says the account "will
   be terminated" for conduct "not in accordance with the Developer Code of
   Conduct", and Apple publishes no exemption for a plain custom prompt. Placing it
   below the filtered and incentivized cases, without the "account-level" title
@@ -710,10 +811,55 @@ Static signals, each from source:
   introduction and can reach account-level; a forced rate action with no reward is
   a 3.2.2(x) finding, which names no Program consequence.
 - **Prompt timing** (advice, not a guideline finding): a system request on first
-  launch or during onboarding passes every check above, but Apple's Human Interface
-  Guidelines (Ratings and reviews) say to "Avoid asking for a rating on first launch
-  or during onboarding". Mention it as a recommendation, never as a rejection risk.
+  launch, during onboarding, or on a launch counter of one passes every check above,
+  but Apple's Human Interface Guidelines
+  (developer.apple.com/design/human-interface-guidelines/ratings-and-reviews) say to
+  "Avoid asking for a rating on first launch or during onboarding, because people
+  haven't had enough time to gain a clear understanding of your app's value or form
+  an opinion", and "Ask for a rating only after people have demonstrated engagement
+  with your app or game." Put it in the report as a one-line recommendation with
+  that citation, never as a rejection risk.
 
 The circulating citation "5.6.3" for the prompt rule is wrong; the prompt sentence is
 in 5.6.1, and 5.6.3 is Discovery Fraud. Cite 5.6.1 for custom prompts, the Section 3
 introduction plus 5.6.3 for filtering, and 3.2.2(x) for forced actions.
+
+## 15. Near-duplicate app targets (4.3(a))
+
+Live text, 4.3(a): "Don't create multiple Bundle IDs of the same app (for example,
+submitting a separate map app for every city in the world instead of a single
+worldwide map that allows users to search any city)." It goes on: "If your app has
+different versions for specific locations, sports teams, universities, etc.,
+consider submitting a single app and providing the variations using in-app
+purchase."
+
+Static signal (review-risk): several app targets or schemes that compile the same
+sources and differ only in bundle identifier, display name, icon, or a
+configuration constant (a city, a niche, a keyword theme), each meant for its own
+App Store record. Look across every project the repository holds, not one: a
+workspace (`*.xcworkspace`) can tie several `.xcodeproj` files that share app
+sources and each ship one bundle identifier, and a `Package.swift` or shared folder
+can feed several thin app projects. Read each target's Compile Sources and build
+settings (`PRODUCT_BUNDLE_IDENTIFIER`, `INFOPLIST_KEY_CFBundleDisplayName`,
+per-target `.xcconfig` files). Not this finding: an app with its extensions,
+targets for other platforms, and environment variants (Dev, Staging, Beta, QA, or
+internal builds) that never ship to the App Store under their own record; when a
+target's name or bundle identifier suffix does not settle that, ask which targets
+ship. Template apps built for clients also meet 4.2.6, which rejects them "unless
+they are submitted directly by the provider of the app's content" and names a single
+"picker" app as the alternative; 4.2.6 does not displace 4.3(a), so a portfolio of
+near-identical template apps under one account can meet both. A repository rarely
+holds every app an account ships, so ask whether the developer runs other
+near-identical apps under separate records. 4.3(a) itself names no Program
+consequence. 4.3(b)'s "Repeated submissions of this kind may lead to removal from
+the Apple Developer Program" follows its own examples (apps "indistinguishable
+from what's already widely available" and "mediocre, low-quality, or low-effort"
+categories), so cite it only when the duplicates also fit that description, not
+for distinct, well-made variants such as one map app per city; the general
+pattern-of-submissions exposure (metadata-and-review-notes.md, repeated
+rejections section) depends on a history a repository cannot show. One developer reports 66 apps removed
+at once under 4.3 (metadata-and-review-notes.md, repeated rejections section); the
+developer calls them "Different products with different purposes" and says Apple
+named no comparison apps, so the report shows that 4.3 removals can arrive in bulk,
+not what Apple counted as a duplicate. The fix is one app with the variations
+inside it.

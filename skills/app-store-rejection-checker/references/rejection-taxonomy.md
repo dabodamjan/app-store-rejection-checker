@@ -83,7 +83,8 @@ where Apple will not accept new submissions unless they offer a "meaningfully di
 or improved experience": dating, flashlight, sound effects, wallpaper, simple timers,
 fortune telling. Generic AI chatbots, image generators, and summarizers, and
 white-label or template output, are the community-reported hot zone. Mostly a
-first-submission trap. Semantic judgment, not static.
+first-submission trap. Mostly semantic judgment; the one static signal is several
+App Store targets built from the same sources (static-checks.md section 15).
 
 ### 3. Account creation without account deletion (5.1.1(v)): high confidence
 
@@ -200,10 +201,16 @@ re-read the live text before treating this list as complete:
 - 5.4: VPN apps that do not comply.
 - 5.5: mobile device management apps, and "Apps offering configuration profiles",
   that do not comply.
-- 5.6: "Repeated manipulative or misleading behavior or other fraudulent conduct",
-  and the lead's general provision that the account "will be terminated" for
-  activities "not in accordance with the Developer Code of Conduct" (which covers
-  5.6.1 to 5.6.4); 5.6.4 counts "excessive customer reports ... and excessive refund requests" against
+- 5.6: "Repeated manipulative or misleading behavior or other fraudulent conduct"
+  leads to removal; separately, its third paragraph says "Your Developer Program
+  account will be terminated if you engage in activities or actions that are not in
+  accordance with the Developer Code of Conduct", with no repetition condition (it
+  offers a written improvement plan as the route to restoration). That provision
+  covers the whole Code of Conduct, 5.6.1 to 5.6.4 included. The conduct its
+  second paragraph names includes apps that "trick them into making unwanted
+  purchases", "raise prices in a tricky manner", or "charge for features or content
+  that are not delivered". 5.6.4 counts "excessive customer reports ... and
+  excessive refund requests" against
   the developer.
 - Developer Program License Agreement: section 3.1 item 2 (information given to
   Apple must be "current, true, accurate, supportable and complete", and failing to
@@ -226,14 +233,20 @@ The label is conditional. A finding earns "account-level" only when the evidence
 matches the clause's condition, not when it touches the clause's subject: a
 concealment signal (reviewer detection, obfuscation, a switch that unhides a feature
 after approval), a false price shown on affirmative evidence (a reference price the
-developer confirms was never charged, a countdown with no configured offer behind
-it), personal data shared with no consent step, or repetition the developer has
-confirmed. A price comparison the developer has not yet backed is an open question,
+developer confirms was never charged, a "save" figure no configured price supports),
+a deadline shown on affirmative evidence that it is not real (a countdown the code
+restarts while the same price stays on sale, or one the developer confirms ends no
+offer; a 5.6 finding, not a false price, whatever the price behind it), a purchase
+sold on features every user already gets (the code shows its only listed benefits
+are free to all, or the developer confirms the claim), personal
+data shared with no consent step, or repetition the developer has confirmed. A
+price comparison the developer has not yet backed is an open question,
 not evidence. Dormant code with no concealment signal, an honest metadata mistake,
 or a paywall missing a disclosure are ordinary 2.5.19, 2.3, or 3.1.2 findings. Which
 audit findings can reach the label: reviewer detection and obfuscated code
-(static-checks.md section 13), false prices and subscription bait-and-switch shown
-on affirmative evidence (section 6), review manipulation
+(static-checks.md section 13), false prices, fake deadlines, free features sold as
+paid, and subscription bait-and-switch shown on affirmative evidence (section 6),
+review manipulation
 (section 14: filtered or incentivized prompts; a plain custom prompt falls under
 5.6's general termination provision too, but this skill ranks it lower and does
 not give it the label, an editorial judgment rather than an Apple exemption), personal

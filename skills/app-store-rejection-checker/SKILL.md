@@ -69,6 +69,14 @@ When a finding depends on one of these surfaces, fetch the relevant page too:
 - Developer Program License Agreement (Schedule 2 subscription disclosures; the
   conduct and termination clauses): developer.apple.com/support/terms/apple-developer-program-license-agreement/
   (long; fetch in chunks and quote the clause, not a summary)
+- Custom license agreement (standard EULA, the product page link, per-region
+  agreements):
+  developer.apple.com/help/app-store-connect/manage-app-information/provide-a-custom-license-agreement
+- Ratings prompt timing (Human Interface Guidelines; renders client-side, the text is
+  at developer.apple.com/tutorials/data/design/human-interface-guidelines/ratings-and-reviews.json):
+  developer.apple.com/design/human-interface-guidelines/ratings-and-reviews
+- Monthly billing on a 12-month commitment:
+  developer.apple.com/documentation/storekit/supporting-monthly-subscriptions-with-a-12-month-commitment
 - App categories: developer.apple.com/app-store/categories/
 - Privacy label definitions ("collect"): developer.apple.com/app-store/app-privacy-details/
 - Regulated medical device declaration:
@@ -134,7 +142,10 @@ the questionnaire answers behind it (the Medical or Treatment Information level 
 particular), the regulated medical device status if set, screenshots description,
 app previews, creative assets (product page header and search result images or
 videos, if any are configured), the support URL and privacy policy URL,
-the seller name, the privacy label answers, and the App Review Information fields
+the seller name, the privacy label answers, each in-app purchase's display name,
+description, period, billing plans, and each billing plan's subscription offers as
+configured in App Store Connect, whether each purchase is promoted, and the
+App Review Information fields
 (notes and demo account, with the demo account's subscription state). The metadata checks are
 real rejection surfaces; skipping them silently would understate risk. If the user
 declines, or there is no user to ask (a non-interactive or CI run), mark those checks
@@ -158,8 +169,10 @@ mechanically verifiable surface:
   billed after it, the billed amount as the most prominent price, terms and privacy
   links in the app and the store listing, the free-trial toggle (no published rule; subscription vendors
   report rejections since January 2026), and price comparisons with no configured
-  price or offer behind them (questions for the developer; account-level only on
-  affirmative evidence).
+  price or offer behind them, discounts in product display names included
+  (questions for the developer; account-level only on affirmative evidence);
+  fake deadlines, such as a countdown the code restarts while the price stays on
+  sale (5.6); paywall bullets that present a feature every user gets as paid-only.
 - Account deletion path when account creation exists.
 - App Tracking Transparency wiring vs tracking SDKs.
 - Analytics consent: analytics SDKs initialized collection-on with no consent flow.
@@ -174,7 +187,11 @@ mechanically verifiable surface:
 - Ratings prompts: custom rate-us UI, including a custom pre-prompt in front of the
   system request (5.6.1), review
   gating that filters who sees the prompt (Section 3 introduction, 5.6.3), access or
-  rewards conditioned on rating (3.2.2(x)).
+  rewards conditioned on rating (3.2.2(x)). A prompt at first launch or in
+  onboarding is something the Human Interface Guidelines advise against; report it
+  as a recommendation, not a finding.
+- Near-duplicate app targets (4.3(a)): one codebase shipped as several App Store
+  apps that differ only in name, bundle identifier, or a theme constant.
 
 These checks read build settings, plists, lockfiles, and source. Prefer evidence from
 files over inference; quote file paths and keys in findings.
@@ -238,12 +255,14 @@ plus recurring developer reports) with per-cluster confidence labels.
 
 Work through [references/metadata-and-review-notes.md](references/metadata-and-review-notes.md)
 for the App Store Connect surface: name and keyword rules (2.3.7), screenshot rules
-(2.3.3), IAP disclosure in metadata (2.3.2), prices shown in metadata (2.3.1(a)),
-category fit (2.3.5), age rating (2.3.6 and the 2025-2026 questionnaire overhaul),
+(2.3.3), IAP disclosure in metadata (2.3.2), Terms of Use and privacy policy links
+in the listing (5.1.1(i) and the subscriptions page), prices shown in metadata
+(2.3.1(a)), category fit (2.3.5), age rating (2.3.6 and the 2025-2026 questionnaire overhaul),
 creative assets (2.3.14), developer identity and support contact (1.5, 5.6.2), review
 notes (2.3.1), demo credentials, and in-app purchase readiness for the reviewer's
 sandbox (2.1(b)). It also explains what "Metadata Rejected" means mechanically, what
-to expect from review timing, and why repeated rejections are an account-level matter.
+to expect from review timing, why repeated rejections are an account-level matter,
+and why an approved app is not thereby compliant.
 
 ## Step 6: report
 
@@ -258,7 +277,7 @@ Produce the report as markdown. Structure:
    finding whose guideline or license clause names account termination (the list in
    rejection-taxonomy.md, account-level exposure) outranks everything else at the same
    confidence, provided the evidence matches the clause's condition (concealment, a
-   false price actually shown, data shared with no consent, repetition the developer
+   false price or fake deadline actually shown, data shared with no consent, repetition the developer
    confirmed) and not only its subject. Say "account-level" in the title of such a
    finding; an honest metadata mistake or unreachable code with no concealment
    signal does not get the label. One editorial exception: a plain custom review
