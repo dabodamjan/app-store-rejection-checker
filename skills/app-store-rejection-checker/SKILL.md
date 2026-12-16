@@ -143,7 +143,8 @@ particular), the regulated medical device status if set, screenshots description
 app previews, creative assets (product page header and search result images or
 videos, if any are configured), the support URL and privacy policy URL,
 the seller name, the privacy label answers, each in-app purchase's display name,
-description, period, and billing plans as configured in App Store Connect, and the
+description, period, billing plans, and each billing plan's subscription offers as
+configured in App Store Connect, whether each purchase is promoted, and the
 App Review Information fields
 (notes and demo account, with the demo account's subscription state). The metadata checks are
 real rejection surfaces; skipping them silently would understate risk. If the user

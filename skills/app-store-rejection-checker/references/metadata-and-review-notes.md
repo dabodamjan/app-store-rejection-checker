@@ -38,11 +38,15 @@ Contents:
   `.storekit` file, which never ships and may be stale. Other in-app purchases are
   listing copy too: the product page's In-App Purchases list shows their display
   names and prices whether or not they are promoted, so a discount word in any
-  purchase's name is a price claim. Promotion adds the description, which App
-  Store Connect's field reference says "displays under your In-App Purchase name
-  on the App Store" only "If you make your In-App Purchase available for
-  promotion", plus a promotional image; 2.3.2 then requires the "Display Name,
-  Screenshot and Description" to be "appropriate for a public audience".
+  purchase's name is a price claim. For those other purchases, promotion adds the
+  description, which App Store Connect's field reference says "displays under your
+  In-App Purchase name on the App Store" only "If you make your In-App Purchase
+  available for promotion", plus a promotional image; a subscription's description
+  is listing copy whether or not it is promoted. For any promoted purchase, 2.3.2
+  requires the "Display Name, Screenshot and Description" to be "appropriate for a
+  public audience" and that you "follow the guidance found in Promoting Your In-App
+  Purchases" (for subscriptions, a name that includes the duration;
+  static-checks.md section 6).
 - **Prices in metadata (2.3.1(a), 2.3.7, 2.3.14)**: two different rules, and a
   matching configured price cures only the first. Accuracy: 2.3.1(a) makes
   "promoting a false price, whether within or outside of the App Store" grounds for

@@ -255,7 +255,10 @@ period."
   specific to each billing plan"), so a trial may exist on one plan and not the
   other. Check each plan's disclosure against that plan's own offers (the
   `subscriptionOffers` of its pricing terms); an upfront plan shown without a trial
-  is not a missing disclosure when only the commitment plan has one.
+  is not a missing disclosure when only the commitment plan has one. The offers
+  are configured in App Store Connect, not in the code: take each plan's offers
+  from Step 2's answers, and if they are missing, mark the per-plan comparison
+  unchecked rather than guessing which plan carries the trial.
 - **Billed amount most prominent** (review-risk): a per-month, per-week, or per-day
   breakdown of an annual price rendered larger than the annual amount, a price with
   no period attached, or a primary button that sells the trial ("Try for free",
@@ -283,9 +286,14 @@ period."
   the annual renewal, not to the remaining months in the commitment period". App
   Store Connect's subscription availability help adds that a customer who cancels
   keeps paying until the commitment is complete "(except in certain regions)", so
-  the remaining payments are the rule, not universal. "Cancel anytime" on a
-  commitment plan with no qualifier is misleading copy; accurate copy that names a
-  regional exception is not a finding. "Cancel anytime" on an upfront plan is
+  the remaining payments are the rule, not universal. "Cancel anytime" with no
+  qualifier on a commitment plan sold in any storefront where the remaining
+  payments apply is misleading copy. It is not a finding when the copy names the
+  regional exception, or when the plan is offered only in storefronts with
+  immediate cancellation (Apple's support article on cancelling subscriptions names
+  Germany, Israel, South Africa, and Türkiye) and the copy points to that route;
+  ask which storefronts the plan is offered in when the repository does not say.
+  "Cancel anytime" on an upfront plan is
   not itself a finding; the subscriptions page asks apps to make it "easy for
   people to access the system-provided management UI where they can cancel".
 - **Trial copy that depends on an eligibility check** (judgment-call; an inference,
@@ -352,14 +360,19 @@ period."
   `.storekit` file is a lead, not evidence: Xcode's StoreKit testing configuration
   never ships and can drift from App Store Connect, so confirm the live name with
   the developer before reporting it. Display names are listing copy for every
-  purchase type (they show in the product page's In-App Purchases list; the
-  descriptions show only for promoted purchases; metadata-and-review-notes.md, IAP
-  disclosure). A subscription name with no duration, whether a discount word
-  ("Sale" for an annual plan) or a generic label ("Premium Access"), misses the
-  subscriptions page's ask for "a user-friendly, self-explanatory name" and Apple's
-  promoting page's guidance, "For auto-renewable subscriptions, include the
-  duration", even when any discount is real; report it as a recommendation with
-  those citations, since Apple frames both as guidance, not a guideline. An
+  purchase type (they show in the product page's In-App Purchases list).
+  Descriptions are listing copy for every subscription, since the subscriptions
+  page says a subscription's name, price, and description display "in the Apple
+  In-App Purchases section of your app's product page", and for other purchases
+  only when promoted (metadata-and-review-notes.md, IAP disclosure). A subscription
+  name with no duration, whether a discount word ("Sale" for an annual plan) or a
+  generic label ("Premium Access"), misses the subscriptions page's ask for "a
+  user-friendly, self-explanatory name" and Apple's promoting page's guidance, "For
+  auto-renewable subscriptions, include the duration", even when any discount is
+  real. For a promoted subscription that is a 2.3.2 finding (review-risk): 2.3.2
+  requires promoted purchases to "follow the guidance found in Promoting Your
+  In-App Purchases". For an unpromoted one, report it as a recommendation with
+  those citations, since Apple frames both as guidance there. An
   unanswered question stays a judgment-call, reported as open; missing paperwork is
   not evidence of a false price. The finding becomes **review-risk** and
   account-level only on affirmative evidence that the price itself is false: a
