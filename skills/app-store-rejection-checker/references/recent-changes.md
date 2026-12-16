@@ -145,8 +145,9 @@ exposure.
 
 ## Enforcement shifts without a text change (2026)
 
-Two 2026 patterns changed what gets rejected without a guideline edit. Both rest on
-developer and vendor reports, labelled as such; Apple published nothing.
+Two 2026 patterns changed what review sends back without a guideline edit: one new
+rejection finding, and one new information request. Both rest on developer and
+vendor reports, labelled as such; Apple published nothing.
 
 - **Free-trial toggles (since mid-January 2026)**: a switch on the purchase screen
   that adds or removes a free trial now draws a 3.1.2 rejection ("The purchase screen
@@ -164,13 +165,17 @@ developer and vendor reports, labelled as such; Apple published nothing.
   history" (developer.apple.com/forums/thread/849346, message dated September 30,
   2026, which cites no guideline); a GitHub issue shows the same request labeled
   "Guideline 2.1 - Information Needed - New App Submission" with its itemized list,
-  a physical-device screen recording plus purpose, setup, external services,
-  regional differences, and regulatory documents
+  a physical-device screen recording of the typical user flow plus purpose, setup,
+  external services, regional differences, and regulatory documents
   (github.com/sharneng/spliit2go/issues/184, opened October 5, 2026). Apple's review
   status help page lists "Limited review
-  history" as a reason for longer review and does not tie it to any request. It is a
-  delay and a to-do, not a rejection. Audit angle: metadata-and-review-notes.md,
-  review notes checklist.
+  history" as a reason for longer review and does not tie it to any request. The
+  submission can still show the Rejected status in App Store Connect: one developer
+  write-up (nightandweather.github.io/notes/app-store-first-rejections.html,
+  September 2, 2026) reports both of its apps "marked Rejected under Guideline 2.1"
+  for this request. That is the workflow status, not a finding that the app breaks a
+  rule; the response is the requested information, not a code change. Audit angle:
+  metadata-and-review-notes.md, review notes checklist.
 
 Repeated rejections and the 2026 termination reports around them:
 metadata-and-review-notes.md, repeated rejections section.
