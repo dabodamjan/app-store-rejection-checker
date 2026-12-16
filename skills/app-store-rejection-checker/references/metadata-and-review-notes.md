@@ -128,7 +128,10 @@ Checks, each on the metadata the developer supplied:
   policy, which the subscriptions page requires in "your app and App Store metadata"
   (static-checks.md section 6, terms and privacy links). The privacy policy URL field
   covers one; for the other, look for a Terms of Use link in the description or ask
-  whether a custom license agreement is set. Missing from the metadata: review-risk.
+  whether a custom license agreement is set, and in which countries or regions: it
+  covers only the ones selected for it, so a storefront that sells the subscription
+  outside that selection still needs the description link. Missing from the
+  metadata in any such storefront: review-risk.
 - The seller name, legal entity, and support contact match the app's actual
   publisher, and the privacy policy names the real data recipients (static-checks.md
   sections 9 and 10 for the AI and analytics cases). Judgment-call; the audit cannot
@@ -167,11 +170,12 @@ cannot infer from the binary:
 - For VPN or licensed categories: license information where a territory requires it
 - Every product, plan, price, flag, and experiment the notes name must exist in the
   submitted build and configuration. Notes promising a plan that is not configured,
-  or a demo video that shows functionality the submitted build no longer has (or
-  lacks what it added), are a 2.3.1(a) accuracy finding (features must be
-  "described with specificity"); report them as that. A video recorded on an older
+  or a demo video that shows functionality the submitted build no longer has, are
+  a 2.3.1(a) accuracy finding; report them as that. A video recorded on an older
   version that still shows the submitted functionality accurately is not a
-  finding. The account-level label follows the rule in rejection-taxonomy.md
+  finding, and neither is a video that predates a newly added feature: what
+  2.3.1(a) requires there is that the notes describe the new feature "with
+  specificity", so the finding, if any, is notes that leave it out. The account-level label follows the rule in rejection-taxonomy.md
   (account-level exposure): it applies when the developer confirms the notes
   describe something they knew the submitted build does not do, since one
   deliberate misdescription is "misrepresenting the nature of Your Application"
@@ -426,9 +430,10 @@ been rejected:
   in the notes with evidence instead.
 - Do not delete the app record and recreate it under a new bundle identifier, and do
   not submit a rebuilt variant in place of a rejected app without telling App Review
-  what it replaces; the replacement-app case above shows how that can read to Apple
-  whatever the intent, since its poster denies trying to evade review and still
-  received a notice.
+  what it replaces. In the replacement-app case above the poster denies trying to
+  evade review and still received a notice; the thread does not say how Apple read
+  the replacement (its author asks Apple for the reason), so treat it as a reason
+  for caution, not as Apple's stated interpretation.
 - A rejection whose own text names Program removal deserves a stop and a reply, not
   a quick fix-and-resubmit: 4.3(b) ("Repeated submissions of this kind"), 2.3.1(b),
   3.1.2(a), 5.6. An ordinary first rejection under 4.3(a) or 1.1 carries no such

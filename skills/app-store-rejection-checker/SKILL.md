@@ -129,9 +129,11 @@ targets, or shared entitlements carrying their keys), state in the report that o
 the iOS/iPadOS surface is audited and the other platforms are out of scope.
 
 If App Store Connect metadata is not in the repo, ask the user to paste the app name,
-subtitle, description, keywords, primary and secondary category, age rating,
-screenshots description, creative assets (product page header and search result
-images or videos, if any are configured), the support URL and privacy policy URL,
+subtitle, description, keywords, primary and secondary category, age rating and
+the questionnaire answers behind it (the Medical or Treatment Information level in
+particular), the regulated medical device status if set, screenshots description,
+app previews, creative assets (product page header and search result images or
+videos, if any are configured), the support URL and privacy policy URL,
 the seller name, the privacy label answers, and the App Review Information fields
 (notes and demo account, with the demo account's subscription state). The metadata checks are
 real rejection surfaces; skipping them silently would understate risk. If the user
