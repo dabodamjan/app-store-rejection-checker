@@ -24,7 +24,7 @@ Non-negotiable output rules:
 3. Never promise approval, estimate approval odds as a percentage, or invent statistics.
    Passing this audit reduces known risks; it does not guarantee anything.
 4. The live guidelines text fetched in Step 1 is the authority. The bundled reference
-   files are a map of the rejection landscape (verified 2026-10-17); on any conflict,
+   files are a map of the rejection landscape (verified 2026-11-05); on any conflict,
    the live text wins, and the report should note the discrepancy. When the live fetch
    truncates before a section, a finding may quote wording recovered via the Step 1
    web-search fallback instead, labeled as a secondary source.
@@ -48,8 +48,8 @@ prompts to pull each area out of the snapshot:
    that the tail of the live text could not be confirmed this run.
 
 Then check https://developer.apple.com/news/ for review-related announcements newer than
-the reference files (they were last verified against the live text on 2026-10-17, the
-day after the October 16, 2026 revision). Pay attention to anything touching payments,
+the reference files (they were last verified against the live text on 2026-11-05; the
+text was dated October 16, 2026). Pay attention to anything touching payments,
 privacy, age ratings, AI, or hidden features, since those moved repeatedly in
 2024-2026; [references/recent-changes.md](references/recent-changes.md)
 lists the changes already covered. When a headline plausibly applies to the app under
@@ -64,6 +64,26 @@ When a finding depends on one of these surfaces, fetch the relevant page too:
 - Age ratings: developer.apple.com/help/app-store-connect/reference/age-ratings/
 - Required-reason APIs:
   developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api
+- Subscription paywall rules (trial disclosure, price prominence):
+  developer.apple.com/app-store/subscriptions/
+- Developer Program License Agreement (Schedule 2 subscription disclosures; the
+  conduct and termination clauses): developer.apple.com/support/terms/apple-developer-program-license-agreement/
+  (long; fetch in chunks and quote the clause, not a summary)
+- App categories: developer.apple.com/app-store/categories/
+- Privacy label definitions ("collect"): developer.apple.com/app-store/app-privacy-details/
+- Regulated medical device declaration:
+  developer.apple.com/help/app-store-connect/manage-app-information/declare-regulated-medical-device-status/
+- Review status and information requests:
+  developer.apple.com/help/app-review/after-submitting-for-review/review-status/
+- Appeals: developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board
+- Submitting in-app purchases with a version:
+  developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase
+- In-app purchase statuses:
+  developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-statuses
+- Demo accounts and required-hardware video:
+  developer.apple.com/help/app-review/before-submitting-for-review/complete-review
+- In-app purchases in review (sandbox, Paid Apps Agreement):
+  developer.apple.com/help/app-review/before-submitting-for-review/configure-in-app-purchases
 
 Pages under developer.apple.com/documentation/ are rendered client-side; a plain fetch
 often returns an empty shell. When that happens, fall back to a web search for the
@@ -95,15 +115,27 @@ features, web content, kids targeting, health/medical/finance/gambling/VPN expos
 The classification decides which checks below are load-bearing. Since October 2026,
 AI content generators (image, video, or text) count as 1.2 user-generated content
 apps, and random or anonymous chat has since February 2026; classify them as UGC.
+Diet, nutrition, allergen, symptom, sleep, and supplement apps count as health for
+1.4.1 whenever they tell the user what is safe, healthy, or recommended, whatever
+their store category.
+
+Ask whether this app, or an earlier version, has been rejected before, and for the
+rejection text if so. Repeated rejections for the same guideline change the advice
+(metadata-and-review-notes.md, repeated rejections section) and raise the severity of
+anything the earlier rejection already named.
 
 If the project also builds for other platforms (macOS, watchOS, visionOS, tvOS
 targets, or shared entitlements carrying their keys), state in the report that only
 the iOS/iPadOS surface is audited and the other platforms are out of scope.
 
 If App Store Connect metadata is not in the repo, ask the user to paste the app name,
-subtitle, description, keywords, age rating, screenshots description, creative assets
-(product page header and search result images or videos, if any are configured), and
-the App Review Information fields (notes and demo account). The metadata checks are
+subtitle, description, keywords, primary and secondary category, age rating and
+the questionnaire answers behind it (the Medical or Treatment Information level in
+particular), the regulated medical device status if set, screenshots description,
+app previews, creative assets (product page header and search result images or
+videos, if any are configured), the support URL and privacy policy URL,
+the seller name, the privacy label answers, and the App Review Information fields
+(notes and demo account, with the demo account's subscription state). The metadata checks are
 real rejection surfaces; skipping them silently would understate risk. If the user
 declines, or there is no user to ask (a non-interactive or CI run), mark those checks
 "not audited" in the report and continue. Never invent metadata to audit.
@@ -122,7 +154,12 @@ mechanically verifiable surface:
   alternative.
 - Export compliance (`ITSAppUsesNonExemptEncryption`).
 - Payments wiring: IAP vs external payment SDKs for digital goods, restore purchases,
-  subscription disclosure, loot box odds.
+  loot box odds, and the paywall disclosure checklist: the offer and the price
+  billed after it, the billed amount as the most prominent price, terms and privacy
+  links in the app and the store listing, the free-trial toggle (no published rule; subscription vendors
+  report rejections since January 2026), and price comparisons with no configured
+  price or offer behind them (questions for the developer; account-level only on
+  affirmative evidence).
 - Account deletion path when account creation exists.
 - App Tracking Transparency wiring vs tracking SDKs.
 - Analytics consent: analytics SDKs initialized collection-on with no consent flow.
@@ -131,7 +168,13 @@ mechanically verifiable surface:
 - Web-wrapper fingerprints (guideline 4.2).
 - Dynamic code loading, deprecated API red flags.
 - Hidden, dormant, or undocumented features (2.5.19, since October 2026): reviewer
-  detection, features shipped dark behind a switch, obfuscated entry points.
+  detection (a paywall that hides options on a sandbox receipt is the common shape),
+  features shipped dark behind a switch, test switches readable in Release,
+  unreachable screens still compiled in, obfuscated entry points.
+- Ratings prompts: custom rate-us UI, including a custom pre-prompt in front of the
+  system request (5.6.1), review
+  gating that filters who sees the prompt (Section 3 introduction, 5.6.3), access or
+  rewards conditioned on rating (3.2.2(x)).
 
 These checks read build settings, plists, lockfiles, and source. Prefer evidence from
 files over inference; quote file paths and keys in findings.
@@ -158,6 +201,15 @@ This is the part a linter cannot do. Read the code and the copy, then judge:
   quoted rule, so label findings that rest on it. A remotely changed price also
   touches 2.3.1(a) ("promoting a false price"). Static signals: static-checks.md
   section 13.
+- **3.1.2 paywall as the reviewer will see it**: the static checklist says what the
+  screen must contain; the judgment is what a reviewer on a fresh sandbox account
+  actually sees. Trial copy whose error or unknown path shows no offer, prices
+  assembled from constants rather than product data, and offers that depend on
+  remote configuration can all show the reviewer a screen that does not match
+  Apple's purchase sheet. Say
+  which of these the code can do, label the mismatch as an inference, and give the
+  test (run the paywall on a fresh sandbox tester, and on the demo account in the
+  expired-subscription state Apple asks for). Details: static-checks.md section 6.
 - **4.2 minimum functionality / 4.3 differentiation**: for thin apps, wrappers, and apps
   in categories Apple names as saturated (dating, flashlight, sound effects, wallpaper,
   simple timers, fortune telling), form a view on what this app does that existing apps
@@ -186,10 +238,12 @@ plus recurring developer reports) with per-cluster confidence labels.
 
 Work through [references/metadata-and-review-notes.md](references/metadata-and-review-notes.md)
 for the App Store Connect surface: name and keyword rules (2.3.7), screenshot rules
-(2.3.3), IAP disclosure in metadata (2.3.2), age rating (2.3.6 and the 2025-2026
-questionnaire overhaul), creative assets (2.3.14), review notes (2.3.1), and demo
-credentials. It also explains what "Metadata Rejected" means mechanically and what to
-expect from review timing.
+(2.3.3), IAP disclosure in metadata (2.3.2), prices shown in metadata (2.3.1(a)),
+category fit (2.3.5), age rating (2.3.6 and the 2025-2026 questionnaire overhaul),
+creative assets (2.3.14), developer identity and support contact (1.5, 5.6.2), review
+notes (2.3.1), demo credentials, and in-app purchase readiness for the reviewer's
+sandbox (2.1(b)). It also explains what "Metadata Rejected" means mechanically, what
+to expect from review timing, and why repeated rejections are an account-level matter.
 
 ## Step 6: report
 
@@ -200,8 +254,18 @@ Produce the report as markdown. Structure:
 2. **Findings**, ordered by severity then confidence. Severity means likely rejection
    impact: how likely the finding, shipped as-is, is to block approval or force a
    resubmission. It is not the taxonomy file's cluster ranking, which reflects
-   frequency; a rare special-category miss outranks a frequent metadata nit. Each
-   finding:
+   frequency; a rare special-category miss outranks a frequent metadata nit, and a
+   finding whose guideline or license clause names account termination (the list in
+   rejection-taxonomy.md, account-level exposure) outranks everything else at the same
+   confidence, provided the evidence matches the clause's condition (concealment, a
+   false price actually shown, data shared with no consent, repetition the developer
+   confirmed) and not only its subject. Say "account-level" in the title of such a
+   finding; an honest metadata mistake or unreachable code with no concealment
+   signal does not get the label. One editorial exception: a plain custom review
+   prompt that neither filters nor rewards users falls under 5.6's general
+   termination provision, but this skill ranks it below the account-level findings
+   and its title does not get the label; cite the provision under "Why it matters"
+   instead. Each finding:
 
    ```
    ### [guideline number] short title
@@ -237,13 +301,21 @@ Produce the report as markdown. Structure:
    carry the taxonomy file's per-cluster labels (high, medium-high, medium
    confidence) into a finding.
 
-3. **Not checked**: list what this audit cannot see. At minimum: runtime crashes,
-   broken links, restore-purchase behavior, live server content, OAuth flows, and
-   anything driven by remote configuration. Never imply these were verified.
-4. **Verification note**: state that guideline citations were checked against the live
-   guidelines during this run, and list any section the live fetch could not confirm.
-   For each such section, say whether any finding quotes search-derived wording
-   instead, labeled as a secondary source; that labeled quote is acceptable only for
-   the truncated sections, per rule 4.
+3. **Not checked**: what the findings rest on without this run having verified it,
+   in two groups. First, what the developer supplied and the run took on their word
+   (account type, submission history, product status, agreement status, which
+   creative assets exist). Second, what nobody checked, at minimum: runtime crashes,
+   restore-purchase behavior, what the reviewer's sandbox account returns for
+   product loading and trial eligibility, live server content, OAuth flows, the
+   agreements in App Store Connect when the developer did not state their status,
+   and anything driven by remote configuration. A fact the developer supplied
+   belongs in the first group, never in the verification note. Never imply either
+   group was verified.
+4. **Verification note**: what the run verified itself. State that guideline
+   citations were checked against the live guidelines during this run, list the
+   other URLs it fetched and the files it read that findings depend on, and list any
+   section the live fetch could not confirm. For each such section, say whether any
+   finding quotes search-derived wording instead, labeled as a secondary source;
+   that labeled quote is acceptable only for the truncated sections, per rule 4.
 
 Do not pad the report. A clean area gets one line ("no findings in X"), not a section.
